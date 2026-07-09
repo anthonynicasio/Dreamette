@@ -1,0 +1,47 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  tone?: "pink" | "mint" | "butter" | "sky";
+}
+
+const { eyebrow, title, lead, tone = "pink" } = Astro.props;
+---
+
+<section class:list={["page-hero", `page-hero--${tone}`, "sprinkle-bg"]}>
+  <div class="container page-hero__inner">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {lead && <p class="lead lead--center">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    text-align: center;
+    padding-block: clamp(3rem, 8vw, 5rem);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+
+  .page-hero--pink {
+    background-color: var(--pink-soft);
+  }
+  .page-hero--mint {
+    background-color: var(--mint-soft);
+  }
+  .page-hero--butter {
+    background-color: var(--butter-soft);
+  }
+  .page-hero--sky {
+    background-color: var(--sky-soft);
+  }
+
+  .page-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+</style>

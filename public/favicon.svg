@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Waffle cone -->
+  <path d="M22 34 L32 60 L42 34 Z" fill="#e8b878" stroke="#d49a52" stroke-width="2"/>
+  <path d="M25 38 L39 46 M24 42 L36 50 M39 38 L27 48" stroke="#d49a52" stroke-width="1.5"/>
+  <!-- Soft serve swirl -->
+  <ellipse cx="32" cy="30" rx="13" ry="7" fill="#ffe1ec"/>
+  <ellipse cx="32" cy="24" rx="10" ry="6" fill="#fff3f8"/>
+  <ellipse cx="32" cy="18" rx="7" ry="5" fill="#ffe1ec"/>
+  <circle cx="32" cy="11" r="4" fill="#fff3f8"/>
+  <!-- Cherry -->
+  <circle cx="32" cy="8" r="3" fill="#d9447f"/>
+  <!-- Sprinkles -->
+  <rect x="24" y="26" width="4" height="1.6" rx="0.8" fill="#59c9a5" transform="rotate(20 26 27)"/>
+  <rect x="36" y="27" width="4" height="1.6" rx="0.8" fill="#7fc8e8" transform="rotate(-15 38 28)"/>
+  <rect x="29" y="21" width="4" height="1.6" rx="0.8" fill="#ffd66b" transform="rotate(10 31 22)"/>
+</svg>

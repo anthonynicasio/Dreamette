@@ -1,0 +1,443 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import AwardBanner from "../components/AwardBanner.astro";
+import TreatCard from "../components/TreatCard.astro";
+import ReviewCard from "../components/ReviewCard.astro";
+import CtaSection from "../components/CtaSection.astro";
+import MapPlaceholder from "../components/MapPlaceholder.astro";
+import { business, hours, hoursNote, featuredReviews } from "../data/site";
+import { photos } from "../data/photos";
+---
+
+<BaseLayout
+  title="Dreamette Dinsmore | Black-Owned Ice Cream Shop in Jacksonville, FL"
+  description="Dreamette Dinsmore is a Black-owned ice cream shop on Dunn Ave in Northside Jacksonville, FL, and winner of Jax Best Ice Cream 2025 by News4JAX. Soft serve, sundaes, shakes & more."
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero sprinkle-bg">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">Black-Owned · Dinsmore · Northside Jacksonville</span>
+        <h1>
+          The sweetest scoop on <span class="hero__highlight">Dunn Ave</span>
+        </h1>
+        <p class="lead">
+          Dreamette Dinsmore is your neighborhood stop for nostalgic soft
+          serve, dipped cones, and sundaes made with love. Proudly
+          Black-owned, proudly Jacksonville.
+        </p>
+        <div class="hero__ctas">
+          <Button href="/menu/" variant="primary" size="lg">View Menu</Button>
+          <Button href={business.instagram.url} variant="outline" size="lg" external>
+            Follow on Instagram
+          </Button>
+        </div>
+        <div class="hero__ctas hero__ctas--secondary">
+          <Button href="/catering/" variant="secondary" size="md">Plan an Event</Button>
+          <Button href="/careers/" variant="sunny" size="md">Apply for Careers</Button>
+        </div>
+      </div>
+      <div class="hero__media">
+        <Image
+          class="hero__img"
+          src={photos.heroBananaSplit}
+          alt="Dreamette Dinsmore banana split cup piled with whipped soft serve, walnuts, and a cherry on top"
+          width={720}
+          densities={[1, 2]}
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AWARD BANNER ============ -->
+  <section class="section--tight text-center award-strip">
+    <div class="container">
+      <AwardBanner />
+      <p class="award-strip__note">
+        Voted the best ice cream in Jacksonville. Thank you, Jax!
+        <a href={business.awardStory.url} target="_blank" rel="noopener noreferrer">
+          Read the News4JAX story →
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED TREATS ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow">Fresh From the Window</span>
+        <h2>Treats Everyone's Talking About</h2>
+        <p class="lead lead--center">
+          Straight from our Instagram feed: the fan favorites that keep the
+          Northside coming back.
+        </p>
+      </div>
+      <div class="grid grid--4 featured-grid">
+        <TreatCard
+          name="Classic Banana Split"
+          description="The Dreamette classic, layered high with all the toppings."
+          tag="Signature"
+          image={photos.treatBananaSplitCup}
+          imageAlt="Banana split cup with chocolate soft serve, strawberries, walnuts, and a cherry"
+        />
+        <TreatCard
+          name="Mango Vibe"
+          description="Coconut, mango, banana, and cookie. Pure sunshine in a cup."
+          tag="Fan Favorite"
+          image={photos.treatMangoVibe}
+          imageAlt="Mango Vibe sundae with whipped soft serve, mango drizzle, and a cherry"
+        />
+        <TreatCard
+          name="Root Beer Float"
+          description="The summer floatation device you didn't know you needed."
+          tag="Best Seller"
+          image={photos.treatRootBeerFloat}
+          imageAlt="Root beer float in a Dreamette Dinsmore cup topped with whipped cream and chocolate drizzle"
+        />
+        <TreatCard
+          name="Neapolitan Dip Cone"
+          description="Chocolate-dipped swirl with a strawberry-vanilla twist."
+          tag="Dip Top"
+          image={photos.treatNeapolitanDip}
+          imageAlt="Chocolate-dipped neapolitan soft serve cone with a chocolate bar piece"
+          position="center 80%"
+        />
+      </div>
+      <div class="text-center featured-cta">
+        <Button href="/menu/" variant="primary" size="md">See the Full Menu</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT PREVIEW ============ -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="about-preview bg-mint scoop">
+        <div class="about-preview__media">
+          <Image
+            class="about-preview__img"
+            src={photos.communityDadDaughter}
+            alt="A father and daughter smiling with their treats outside the Dreamette Dinsmore storefront"
+            width={620}
+            densities={[1, 2]}
+          />
+        </div>
+        <div class="about-preview__copy">
+          <span class="eyebrow eyebrow--mint">Our Story</span>
+          <h2>A Neighborhood Classic, Made With Pride</h2>
+          <p>
+            Dreamette has been a Jacksonville tradition for generations, and
+            Dreamette Dinsmore brings that same nostalgic magic to the
+            Northside. As a proud Black-owned business, we're all about
+            family, community, and cones stacked high with joy.
+          </p>
+          <Button href="/about/" variant="secondary" size="md">Read Our Story</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPECIALS PREVIEW ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow eyebrow--butter">Limited Time</span>
+        <h2>Specials &amp; Seasonal Scoops</h2>
+        <p class="lead lead--center">
+          Rotating flavors, weekly deals, and treats you'll only see for a
+          season. Blink and you'll miss them!
+        </p>
+      </div>
+      <div class="grid grid--3">
+        <TreatCard
+          name="Tasty-Toffee Cinnamon Shake"
+          description="We're shaking in July with our newest hand-spun creation."
+          tag="New"
+          image={photos.treatToffeeCinnamonShake}
+          imageAlt="Tasty-Toffee Cinnamon Shake topped with whipped cream, with a red and blue straw"
+        />
+        <TreatCard
+          name="Whipped Peaches & Cream"
+          description="Summer peaches whipped into a creamy dream."
+          tag="Seasonal"
+          image={photos.treatPeachesCream}
+          imageAlt="Whipped Peaches and Cream shake in a Dreamette Dinsmore cup with whipped cream"
+          fit="contain"
+        />
+        <TreatCard
+          name="Cookie Pops"
+          description="Limited-edition chocolate-dipped cookie pops rolled in sprinkles and nuts."
+          tag="Limited"
+          image={photos.treatCookiePop}
+          imageAlt="Sprinkle-covered chocolate-dipped cookie pop held up in front of a brick wall"
+        />
+      </div>
+      <div class="text-center featured-cta">
+        <Button href="/specials/" variant="sunny" size="md">See All Specials</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CATERING CALLOUT ============ -->
+  <CtaSection
+    title="Bring Dreamette to Your Next Event"
+    text="Birthday parties, school events, church gatherings, office celebrations: we'll bring the scoops and the smiles anywhere in Jacksonville."
+    tone="mint"
+    ctas={[
+      { label: "Plan an Event", href: "/catering/", variant: "sunny" },
+      { label: "Learn More", href: "/catering/", variant: "outline" },
+    ]}
+  />
+
+  <!-- ============ REVIEWS / SOCIAL PROOF ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow">The Neighborhood Loves Us</span>
+        <h2>Sweet Words From Sweet People</h2>
+        <p class="lead lead--center">
+          Straight from our Google reviews, no sugar added (well, maybe a
+          little).
+        </p>
+      </div>
+      <div class="grid grid--3">
+        {
+          featuredReviews.map((r) => (
+            <ReviewCard
+              quote={r.quote}
+              attribution={r.attribution}
+              stars={r.stars}
+              localGuide={r.localGuide}
+            />
+          ))
+        }
+      </div>
+      <div class="text-center featured-cta">
+        <Button href="/reviews/" variant="outline" size="md">More Reviews &amp; Awards</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT US ============ -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="visit bg-sky scoop">
+        <div class="visit__info">
+          <span class="eyebrow">Come Say Hi</span>
+          <h2>Visit Us in Dinsmore</h2>
+          <address class="visit__address">
+            <strong>Dreamette Dinsmore</strong><br />
+            {business.address.street}<br />
+            {business.address.city}, {business.address.state} {business.address.zip}
+          </address>
+          <h3 class="visit__hours-title">Hours</h3>
+          <ul class="visit__hours">
+            {
+              hours.map((h) => (
+                <li>
+                  <span>{h.days}</span>
+                  <span>{h.time}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="visit__hours-note">{hoursNote}</p>
+          <div class="visit__ctas">
+            <Button href="/visit/" variant="primary" size="md">Directions &amp; Parking</Button>
+            <Button href={business.instagram.url} variant="outline" size="md" external>
+              {business.instagram.handle}
+            </Button>
+          </div>
+        </div>
+        <div class="visit__map">
+          <MapPlaceholder />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <CtaSection
+    title="Ready for a Scoop of Happy?"
+    text="Swing by Dunn Ave, follow along on Instagram, or plan something sweet with us."
+    ctas={[
+      { label: "View Menu", href: "/menu/", variant: "sunny" },
+      { label: "Follow on Instagram", href: business.instagram.url, variant: "outline", external: true },
+      { label: "Plan an Event", href: "/catering/", variant: "secondary" },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    background-color: var(--pink-soft);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .hero__highlight {
+    color: var(--berry);
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero__ctas--secondary {
+    margin-top: 0.9rem;
+  }
+
+  .hero__img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-pop);
+    transform: rotate(1.5deg);
+  }
+
+  @media (max-width: 820px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__media {
+      max-width: 380px;
+      margin-inline: auto;
+    }
+  }
+
+  /* ---------- Award strip ---------- */
+  .award-strip {
+    padding-block: 2.25rem 1rem;
+  }
+
+  .award-strip__note {
+    margin-top: 0.9rem;
+    color: var(--choc-soft);
+    font-weight: 600;
+  }
+
+  .award-strip__note a {
+    color: var(--berry);
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 0.35rem;
+  }
+
+  .award-strip__note a:hover {
+    text-decoration: underline;
+  }
+
+  /* ---------- Featured ---------- */
+  .featured-grid {
+    margin-top: 2rem;
+  }
+
+  .featured-cta {
+    margin-top: 2.25rem;
+  }
+
+  /* ---------- About preview ---------- */
+  .about-preview {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .about-preview__copy p {
+    color: var(--choc-soft);
+    margin-bottom: 1.25rem;
+  }
+
+  .about-preview__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (max-width: 820px) {
+    .about-preview {
+      grid-template-columns: 1fr;
+    }
+
+    .about-preview__media {
+      max-width: 340px;
+      margin-inline: auto;
+    }
+  }
+
+  /* ---------- Visit ---------- */
+  .visit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .visit__address {
+    font-style: normal;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .visit__hours-title {
+    margin-bottom: 0.4rem;
+  }
+
+  .visit__hours {
+    list-style: none;
+    margin: 0 0 0.4rem;
+    padding: 0;
+    max-width: 22rem;
+  }
+
+  .visit__hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.15rem;
+    font-weight: 600;
+  }
+
+  .visit__hours-note {
+    font-size: 0.85rem;
+    color: var(--choc-soft);
+  }
+
+  .visit__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 820px) {
+    .visit {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

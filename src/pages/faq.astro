@@ -1,0 +1,140 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { business, faqs } from "../data/site";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: f.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ | Dreamette Dinsmore, Jacksonville Ice Cream Questions Answered"
+  description="Answers to common questions about Dreamette Dinsmore: hours, menu, dairy-free and vegan options, allergies, catering, birthday parties, payments, gift cards, parking, and jobs."
+  schema={faqSchema}
+>
+  <PageHero
+    eyebrow="Got Questions?"
+    title="Frequently Asked Questions"
+    lead="Everything you've been wondering about your favorite Northside ice cream shop. Some answers are placeholders until details are confirmed."
+    tone="mint"
+  />
+
+  <section class="section">
+    <div class="container faq-wrap">
+      {
+        faqs.map((faq) => (
+          <details class="faq">
+            <summary class="faq__q">
+              {faq.q}
+              <span class="faq__icon" aria-hidden="true">
+                <Icon name="lucide:chevron-down" />
+              </span>
+            </summary>
+            <div class="faq__a">
+              <p>{faq.a}</p>
+              {faq.placeholder && (
+                <p class="faq__placeholder-tag">Placeholder answer: update with confirmed info.</p>
+              )}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaSection
+    title="Still Curious? Just Ask!"
+    text={`Send us a message through the contact page or DM us on Instagram ${business.instagram.handle}. We're happy to help.`}
+    ctas={[
+      { label: "Contact Us", href: "/contact/", variant: "sunny" },
+      { label: "Message on Instagram", href: business.instagram.url, variant: "outline", external: true },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .faq-wrap {
+    max-width: 780px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .faq {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+  }
+
+  .faq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 1.1rem 1.5rem;
+    cursor: pointer;
+    list-style: none;
+    transition: background 0.15s ease;
+  }
+
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__q:hover {
+    background: var(--pink-soft);
+  }
+
+  .faq__icon {
+    display: grid;
+    place-items: center;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+    color: var(--berry);
+  }
+
+  .faq__icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .faq[open] .faq__icon {
+    transform: rotate(180deg);
+  }
+
+  .faq__a {
+    padding: 0 1.5rem 1.25rem;
+    color: var(--choc-soft);
+  }
+
+  .faq__a p {
+    margin: 0;
+  }
+
+  .faq__placeholder-tag {
+    margin-top: 0.6rem !important;
+    font-size: 0.8rem;
+    color: #8a6410;
+    background: var(--butter-soft);
+    border: 2px dashed var(--butter);
+    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.7rem;
+    display: inline-block;
+  }
+</style>

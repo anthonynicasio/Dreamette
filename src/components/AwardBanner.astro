@@ -1,0 +1,79 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class:list={["award", { "award--compact": compact }]}>
+  <Icon class="award__trophy" name="lucide:trophy" aria-hidden="true" />
+  <div class="award__text">
+    <span class="award__title">Jax Best Ice Cream 2025</span>
+    <span class="award__by">Voted by News4JAX viewers</span>
+  </div>
+  <Icon class="award__trophy award__trophy--flip" name="lucide:trophy" aria-hidden="true" />
+</div>
+
+<style>
+  .award {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--butter);
+    border: 3px solid #e3a93a;
+    border-radius: 999px;
+    padding: 0.7rem 1.8rem;
+    box-shadow: 0 8px 22px rgba(227, 169, 58, 0.35);
+  }
+
+  .award--compact {
+    gap: 0.6rem;
+    padding: 0.45rem 1.2rem;
+  }
+
+  .award__trophy {
+    width: 1.8rem;
+    height: 1.8rem;
+    color: #5c430a;
+  }
+
+  .award--compact .award__trophy {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .award__trophy--flip {
+    transform: scaleX(-1);
+  }
+
+  .award__text {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .award__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #5c430a;
+  }
+
+  .award--compact .award__title {
+    font-size: 0.98rem;
+  }
+
+  .award__by {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #8a6410;
+  }
+
+  .award--compact .award__by {
+    font-size: 0.74rem;
+  }
+</style>

@@ -1,0 +1,257 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import GalleryGrid from "../components/GalleryGrid.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { business } from "../data/site";
+import { photos } from "../data/photos";
+import type { GalleryItem } from "../components/GalleryGrid.astro";
+
+const sections: { id: string; title: string; blurb: string; items: GalleryItem[] }[] = [
+  {
+    id: "treats",
+    title: "Treats & Sundaes",
+    blurb: "The stars of the show: swirls, sundaes, and everything drizzled.",
+    items: [
+      { label: "Classic Banana Split", image: photos.treatBananaSplitCup },
+      { label: "Mango Vibe", image: photos.treatMangoVibe },
+      { label: "Root Beer Float", image: photos.treatRootBeerFloat },
+      { label: "Strawberry Cheesecake Cup", image: photos.treatStrawberryCheesecake },
+      { label: "Pumpkin Cinnamon Cheesecake", image: photos.treatPumpkinCheesecake, fit: "contain" },
+      { label: "Banana Pudding Waffle Bowl", image: photos.treatBananaPuddingBowl },
+      { label: "Banana Pudding for Two", image: photos.treatBananaPuddingPair },
+      { label: "Whipped Peaches & Cream", image: photos.treatPeachesCream, fit: "contain" },
+      { label: "Strawberry Eggnog Shake", image: photos.treatStrawberryEggnog, fit: "contain" },
+      { label: "Tasty-Toffee Cinnamon Shake", image: photos.treatToffeeCinnamonShake },
+    ],
+  },
+  {
+    id: "cones",
+    title: "Cones & Dip Tops",
+    blurb: "Chocolate-dipped, sprinkle-rolled, and stacked sky-high.",
+    items: [
+      { label: "Neapolitan Dip Cone", image: photos.treatNeapolitanDip },
+      { label: "The Chocolate Tower", image: photos.communityChocolateCone },
+      { label: "Sprinkle Cone Smiles", image: photos.communityJadaCone },
+      { label: "Sprinkle Cookie Pop", image: photos.treatCookiePop },
+      { label: "Cherry dip top close-up", icon: "lucide:cherry", source: "instagram" },
+    ],
+  },
+  {
+    id: "customers",
+    title: "Happy Customers",
+    blurb: "First licks, big smiles, and families making memories.",
+    items: [
+      { label: "Dad & daughter treat day", image: photos.communityDadDaughter },
+      { label: "Cotton candy freeze with sprinkles", image: photos.communityCottonCandy },
+      { label: "Cinna-Berry Cheesecake Bliss", image: photos.communityCinnaBerry },
+      { label: "Golden-hour crew", image: photos.communityKidsSunset },
+      { label: "Gate River Run reward", image: photos.communityRiverRun },
+    ],
+  },
+  {
+    id: "storefront",
+    title: "The Shop",
+    blurb: "Our home on Dunn Ave, inside and out.",
+    items: [
+      { label: "The order window & menu boards", image: photos.storefrontSpringBreak },
+      { label: "Suite 325, sunny days", image: photos.storefrontRedVelvet },
+      { label: "Night-time storefront", icon: "lucide:moon", source: "google" },
+    ],
+  },
+  {
+    id: "team",
+    title: "The Team",
+    blurb: "The friendly faces behind every swirl.",
+    items: [
+      { label: "The crew with happy customers", image: photos.teamGroupNight },
+      { label: "Owner portrait", icon: "lucide:crown", source: "instagram" },
+      { label: "Behind the counter", icon: "lucide:chef-hat", source: "instagram" },
+    ],
+  },
+  {
+    id: "community",
+    title: "Community & Celebrations",
+    blurb: "Events, announcements, and Northside love.",
+    items: [
+      { label: "Family Sunday at the shop", image: photos.communityFamily },
+      { label: "Gift cards for someone special", image: photos.promoGiftCards },
+      { label: "Birthday celebrations", image: photos.promoBirthday },
+      { label: "Community event booth", icon: "lucide:tent", source: "instagram" },
+    ],
+  },
+];
+
+const videos = [
+  {
+    src: "/videos/dip-cone-flavors.mp4",
+    title: "Dip cone lovers, rejoice",
+    blurb: "A flavor for everyone: the full dip top lineup.",
+  },
+  {
+    src: "/videos/red-velvet-lush.mp4",
+    title: "The Red Velvet Lush",
+    blurb: "Layers of warm red velvet cake and strawberry-vanilla soft serve.",
+  },
+  {
+    src: "/videos/oreo-mint-shake.mp4",
+    title: "Oreo Mint",
+    blurb: "Minty, creamy, and loaded with crushed Oreos.",
+  },
+  {
+    src: "/videos/popping-boba-sundaes.mp4",
+    title: "Popping Boba Sundaes",
+    blurb: "The sundae that popped off, literally.",
+  },
+  {
+    src: "/videos/family-pack.mp4",
+    title: "The Dinsmore Family Pack",
+    blurb: "Treats for the whole crew, one sweet deal.",
+  },
+  {
+    src: "/videos/raines-congrats.mp4",
+    title: "Congrats, Raines High!",
+    blurb: "Celebrating our Northside champions.",
+  },
+];
+---
+
+<BaseLayout
+  title="Gallery | Dreamette Dinsmore, Jacksonville Ice Cream Photos"
+  description="Photos and videos from Dreamette Dinsmore in Northside Jacksonville: dipped cones, sundaes, happy customers, our Dunn Ave storefront, the team, and community moments."
+>
+  <PageHero
+    eyebrow="Say Cheese (or Sprinkles)"
+    title="Gallery"
+    lead="Real moments from our Instagram: treats, smiles, and Northside love. A few dashed tiles are placeholders waiting on future photos."
+    tone="pink"
+  />
+
+  <div class="container section--tight">
+    <nav class="gallery-jump" aria-label="Gallery categories">
+      {
+        sections.map((s) => (
+          <a class="gallery-jump__link" href={`#${s.id}`}>
+            {s.title}
+          </a>
+        ))
+      }
+      <a class="gallery-jump__link" href="#videos">Videos</a>
+    </nav>
+
+    {
+      sections.map((s) => (
+        <section class="gallery-section" id={s.id} aria-labelledby={`${s.id}-title`}>
+          <h2 id={`${s.id}-title`}>{s.title}</h2>
+          <p class="gallery-section__blurb">{s.blurb}</p>
+          <GalleryGrid items={s.items} />
+        </section>
+      ))
+    }
+
+    <section class="gallery-section" id="videos" aria-labelledby="videos-title">
+      <h2 id="videos-title">Videos</h2>
+      <p class="gallery-section__blurb">
+        Straight from the feed. Press play for a taste.
+      </p>
+      <div class="video-grid">
+        {
+          videos.map((v) => (
+            <figure class="video-card">
+              <video controls preload="metadata" playsinline src={v.src} />
+              <figcaption>
+                <strong>{v.title}</strong>
+                <span>{v.blurb}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  <CtaSection
+    title="Tag Us in Your Treat Pics!"
+    text={`Share your Dreamette moment with ${business.instagram.handle} and you might end up on this page.`}
+    ctas={[
+      { label: "Follow on Instagram", href: business.instagram.url, variant: "sunny", external: true },
+      { label: "Plan a Visit", href: "/visit/", variant: "outline" },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .gallery-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .gallery-jump__link {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--choc);
+    background: var(--white);
+    border: 2px solid var(--pink-soft);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+
+  .gallery-jump__link:hover {
+    background: var(--pink-soft);
+  }
+
+  .gallery-section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 6rem;
+  }
+
+  .gallery-section__blurb {
+    color: var(--choc-soft);
+    margin-bottom: 1.25rem;
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 1.25rem;
+  }
+
+  .video-card {
+    margin: 0;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 0.75rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .video-card video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--choc);
+  }
+
+  .video-card figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.75rem 0.4rem 0.3rem;
+  }
+
+  .video-card strong {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+  }
+
+  .video-card span {
+    font-size: 0.9rem;
+    color: var(--choc-soft);
+  }
+</style>

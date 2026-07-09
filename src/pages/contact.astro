@@ -1,0 +1,208 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import MapPlaceholder from "../components/MapPlaceholder.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { business, hours, hoursNote } from "../data/site";
+---
+
+<BaseLayout
+  title="Contact Us | Dreamette Dinsmore, Jacksonville, FL"
+  description="Get in touch with Dreamette Dinsmore at 6755 Dunn Ave Suite 325, Jacksonville, FL 32219. Send a message, ask about catering, or reach us on Instagram @dreamette.dinsmore."
+>
+  <PageHero
+    eyebrow="Say Hello"
+    title="Contact Us"
+    lead="Questions, sweet ideas, or just want to say hi? We'd love to hear from you."
+    tone="pink"
+  />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <!-- Form -->
+      <div>
+        <InquiryForm
+          title="Send Us a Message"
+          submitLabel="Send Message"
+          note="Contact form placeholder: connect to a form service or shop email before launch."
+          fields={[
+            { label: "Your Name", name: "name", required: true, placeholder: "First & last name" },
+            { label: "Email", name: "email", type: "email", required: true, placeholder: "you@example.com" },
+            {
+              label: "What's This About?",
+              name: "topic",
+              type: "select",
+              options: [
+                "General Question",
+                "Catering / Event Inquiry",
+                "Careers / Job Application",
+                "Feedback",
+                "Something Else",
+              ],
+            },
+            {
+              label: "Your Message",
+              name: "message",
+              type: "textarea",
+              required: true,
+              placeholder: "Tell us what's on your mind…",
+            },
+          ]}
+        />
+      </div>
+
+      <!-- Info sidebar -->
+      <aside class="contact-info">
+        <div class="contact-card">
+          <h3><Icon name="lucide:map-pin" aria-hidden="true" /> Find Us</h3>
+          <address class="contact-card__address">
+            {business.address.street}<br />
+            {business.address.city}, {business.address.state} {business.address.zip}
+          </address>
+          <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer">Get Directions →</a>
+        </div>
+
+        <div class="contact-card">
+          <h3><Icon name="lucide:clock" aria-hidden="true" /> Hours</h3>
+          <ul class="contact-card__hours">
+            {
+              hours.map((h) => (
+                <li>
+                  <span>{h.days}</span>
+                  <span>{h.time}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="contact-card__note">{hoursNote}</p>
+        </div>
+
+        <div class="contact-card">
+          <h3><Icon name="lucide:instagram" aria-hidden="true" /> Follow Us</h3>
+          <p>
+            The fastest way to reach us (and see today's flavors) is on
+            Instagram.
+          </p>
+          <a href={business.instagram.url} target="_blank" rel="noopener noreferrer">
+            {business.instagram.handle} →
+          </a>
+        </div>
+
+        <div class="contact-card contact-card--cta">
+          <h3><Icon name="lucide:party-popper" aria-hidden="true" /> Planning an Event?</h3>
+          <p>Head straight to our catering page to start an inquiry.</p>
+          <Button href="/catering/" variant="secondary" size="sm">Catering &amp; Events</Button>
+        </div>
+
+        <div class="contact-card contact-card--cta">
+          <h3><Icon name="lucide:briefcase" aria-hidden="true" /> Want to Join the Team?</h3>
+          <p>Check out open roles and apply on our careers page.</p>
+          <Button href="/careers/" variant="sunny" size="sm">Careers</Button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="section--tight">
+    <div class="container">
+      <MapPlaceholder />
+    </div>
+  </section>
+
+  <CtaSection
+    title="Or Just Come By!"
+    text="Nothing beats a face-to-face hello over a fresh swirl cone. See you on Dunn Ave."
+    ctas={[
+      { label: "Visit Us", href: "/visit/", variant: "sunny" },
+      { label: "View Menu", href: "/menu/", variant: "outline" },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .contact-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+  }
+
+  .contact-card h3 svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--berry);
+    flex-shrink: 0;
+  }
+
+  .contact-card p {
+    color: var(--choc-soft);
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .contact-card a {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .contact-card a:hover {
+    text-decoration: underline;
+  }
+
+  .contact-card__address {
+    font-style: normal;
+    margin-bottom: 0.5rem;
+    color: var(--choc-soft);
+  }
+
+  .contact-card__hours {
+    list-style: none;
+    margin: 0 0 0.4rem;
+    padding: 0;
+    font-size: 0.92rem;
+    color: var(--choc-soft);
+  }
+
+  .contact-card__hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 0.15rem;
+  }
+
+  .contact-card__note {
+    font-size: 0.8rem;
+  }
+</style>

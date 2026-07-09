@@ -1,0 +1,79 @@
+---
+/**
+ * Map placeholder. Replace with a Google Maps embed iframe for
+ * 6755 Dunn Ave Suite 325, Jacksonville, FL 32219.
+ */
+import { Icon } from "astro-icon/components";
+import { business } from "../data/site";
+---
+
+<div class="map-ph" role="img" aria-label="Map placeholder showing Dreamette Dinsmore location">
+  <Icon class="map-ph__pin" name="lucide:map-pin" aria-hidden="true" />
+  <p class="map-ph__title">Dreamette Dinsmore</p>
+  <p class="map-ph__address">{business.address.full}</p>
+  <p class="map-ph__note">
+    Map placeholder: embed a Google Map here.
+  </p>
+  <a class="map-ph__link" href={business.mapsUrl} target="_blank" rel="noopener noreferrer">
+    Open in Google Maps →
+  </a>
+</div>
+
+<style>
+  .map-ph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    text-align: center;
+    background: var(--sky-soft);
+    background-image:
+      linear-gradient(rgba(127, 200, 232, 0.25) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(127, 200, 232, 0.25) 2px, transparent 2px);
+    background-size: 44px 44px;
+    border: 3px dashed rgba(70, 41, 42, 0.25);
+    border-radius: var(--radius);
+    min-height: 320px;
+    padding: 2rem;
+  }
+
+  .map-ph__pin {
+    width: 2.8rem;
+    height: 2.8rem;
+    color: var(--berry);
+  }
+
+  .map-ph__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.3rem;
+    margin: 0;
+  }
+
+  .map-ph__address {
+    color: var(--choc-soft);
+    margin: 0;
+  }
+
+  .map-ph__note {
+    font-size: 0.85rem;
+    color: var(--choc-soft);
+    background: var(--white);
+    border-radius: 999px;
+    padding: 0.25rem 0.9rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .map-ph__link {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--berry);
+    text-decoration: none;
+    margin-top: 0.35rem;
+  }
+
+  .map-ph__link:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import MenuSection from "../components/MenuSection.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { business, menu, menuAllergyNote } from "../data/site";
+
+const menuSchema = {
+  "@context": "https://schema.org",
+  "@type": "Menu",
+  name: "Dreamette Dinsmore Menu",
+  hasMenuSection: menu.map((cat) => ({
+    "@type": "MenuSection",
+    name: cat.title,
+    hasMenuItem: cat.items.map((item) => ({
+      "@type": "MenuItem",
+      name: item.name,
+      description: item.description,
+    })),
+  })),
+};
+---
+
+<BaseLayout
+  title="Menu | Dreamette Dinsmore, Jacksonville Ice Cream, Sundaes & Shakes"
+  description="Explore the Dreamette Dinsmore menu: soft serve ice cream, dipped cones, sundaes, hand-spun shakes, floats, toppings, and seasonal treats on Dunn Ave in Northside Jacksonville."
+  schema={menuSchema}
+>
+  <PageHero
+    eyebrow="The Good Stuff"
+    title="Our Menu"
+    lead="Soft serve, dipped cones, waffle bowls, sundaes, shakes, slushies, and more. All served with a smile at the window in Dinsmore."
+    tone="pink"
+  />
+
+  <div class="container section--tight">
+    <nav class="menu-jump" aria-label="Menu categories">
+      {
+        menu.map((cat) => (
+          <a class="menu-jump__link" href={`#${cat.id}`}>
+            <Icon name={cat.icon} aria-hidden="true" /> {cat.title}
+          </a>
+        ))
+      }
+    </nav>
+
+    <p class="menu-note">
+      Rotating flavors and limited-time treats pop up on Instagram
+      <a href={business.instagram.url} target="_blank" rel="noopener noreferrer">
+        {business.instagram.handle}
+      </a>
+      before they hit the board. Ask at the window for today's specials.
+    </p>
+
+    <div class="menu-grid">
+      {menu.map((cat) => <MenuSection category={cat} />)}
+    </div>
+
+    <p class="menu-allergy" role="note">{menuAllergyNote}</p>
+  </div>
+
+  <CtaSection
+    title="Craving Something Yet?"
+    text="Come see us on Dunn Ave, or plan a party with all your favorites on deck."
+    ctas={[
+      { label: "Visit Us", href: "/visit/", variant: "sunny" },
+      { label: "Plan an Event", href: "/catering/", variant: "outline" },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .menu-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .menu-jump__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--choc);
+    background: var(--white);
+    border: 2px solid var(--pink-soft);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .menu-jump__link:hover {
+    background: var(--pink-soft);
+    border-color: var(--pink);
+  }
+
+  .menu-jump__link svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--berry);
+  }
+
+  .menu-note {
+    max-width: 46rem;
+    margin: 0 auto 2rem;
+    text-align: center;
+    color: var(--choc-soft);
+    font-size: 0.95rem;
+  }
+
+  .menu-note a {
+    color: var(--berry);
+    font-weight: 700;
+  }
+
+  .menu-allergy {
+    max-width: 46rem;
+    margin: 2rem auto 0;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--choc-soft);
+    background: var(--butter-soft);
+    border: 2px solid var(--butter);
+    border-radius: var(--radius);
+    padding: 0.85rem 1.25rem;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import { Icon } from "astro-icon/components";
+import Button from "./Button.astro";
+
+interface CTA {
+  label: string;
+  href: string;
+  variant?: "primary" | "secondary" | "outline" | "sunny";
+  external?: boolean;
+}
+
+interface Props {
+  title: string;
+  text?: string;
+  ctas: CTA[];
+  tone?: "berry" | "mint";
+}
+
+const { title, text, ctas, tone = "berry" } = Astro.props;
+---
+
+<section class:list={["cta-section", `cta-section--${tone}`]}>
+  <Icon class="cta-section__deco cta-section__deco--left" name="lucide:ice-cream-cone" aria-hidden="true" />
+  <Icon class="cta-section__deco cta-section__deco--right" name="lucide:ice-cream-cone" aria-hidden="true" />
+  <div class="container cta-section__inner">
+    <h2 class="cta-section__title">{title}</h2>
+    {text && <p class="cta-section__text">{text}</p>}
+    <div class="cta-section__buttons">
+      {
+        ctas.map((cta) => (
+          <Button href={cta.href} variant={cta.variant ?? "sunny"} size="lg" external={cta.external}>
+            {cta.label}
+          </Button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    margin: clamp(2rem, 5vw, 4rem) auto;
+    width: min(var(--container), 100% - 2.5rem);
+    border-radius: var(--radius-lg);
+    padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section--berry {
+    background: linear-gradient(135deg, var(--berry) 0%, var(--pink) 100%);
+  }
+
+  .cta-section--mint {
+    background: linear-gradient(135deg, var(--mint-deep) 0%, var(--mint) 100%);
+  }
+
+  .cta-section__deco {
+    position: absolute;
+    width: 4.5rem;
+    height: 4.5rem;
+    color: rgba(255, 255, 255, 0.28);
+  }
+
+  .cta-section__deco--left {
+    top: 1rem;
+    left: 6%;
+    transform: rotate(-15deg);
+  }
+
+  .cta-section__deco--right {
+    bottom: 1rem;
+    right: 6%;
+    transform: rotate(15deg);
+  }
+
+  .cta-section__title {
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .cta-section__text {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.15rem;
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  .cta-section__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+</style>

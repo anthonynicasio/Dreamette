@@ -1,0 +1,288 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import TreatCard from "../components/TreatCard.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { business } from "../data/site";
+import { photos } from "../data/photos";
+---
+
+<BaseLayout
+  title="Specials & Seasonal Treats | Dreamette Dinsmore Jacksonville"
+  description="Rotating flavors, limited-time treats, weekly deals, and seasonal specials at Dreamette Dinsmore, the award-winning ice cream shop on Dunn Ave, Northside Jacksonville."
+>
+  <PageHero
+    eyebrow="Here Today, Gone Soon"
+    title="Specials & Seasonal Treats"
+    lead="The lineup changes with the seasons (and our imagination). Here's a taste of recent and seasonal favorites. Follow us on Instagram to catch new drops the moment they happen."
+    tone="butter"
+  />
+
+  <!-- Rotating flavor of the week -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="spotlight bg-pink scoop">
+        <div class="spotlight__copy">
+          <span class="eyebrow">This Week Only</span>
+          <h2>Flavor of the Week</h2>
+          <p class="spotlight__flavor">[Placeholder: current rotating flavor]</p>
+          <p>
+            Every week we swirl up something new. This spot is reserved for
+            the current rotating soft serve flavor. Update it weekly or point
+            folks to Instagram for the reveal.
+          </p>
+          <Button href={business.instagram.url} variant="primary" size="md" external>
+            See This Week's Flavor on Instagram
+          </Button>
+        </div>
+        <div class="spotlight__media">
+          <TreatCard
+            name="Recent Feature: Strawberry Cheesecake Cup"
+            description="A recent rotating favorite. Swap this card weekly with the current flavor."
+            image={photos.treatStrawberryCheesecake}
+            imageAlt="Strawberry cheesecake cup with cinnamon-dusted whipped soft serve and strawberry layers"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Limited time treats -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow eyebrow--mint">Limited Time</span>
+        <h2>Limited-Time Treats</h2>
+        <p class="lead lead--center">
+          Special creations that visit the menu for a little while, with a
+          placeholder card ready for the next drop.
+        </p>
+      </div>
+      <div class="grid grid--3">
+        <TreatCard
+          name="Cookie Pops"
+          description="Limited-edition chocolate-dipped cookie pops in sprinkles, nuts, or classic chocolate."
+          tag="Limited"
+          image={photos.promoCookiePops}
+          imageAlt="Limited edition Dreamette Dinsmore cookie pops promo with sprinkle and nut-covered cookies"
+        />
+        <TreatCard
+          name="Banana Pudding Waffle Bowl"
+          description="Creamy banana pudding soft serve with vanilla wafers in a fresh waffle bowl."
+          tag="Limited"
+          image={photos.treatBananaPuddingBowl}
+          imageAlt="Banana pudding waffle bowl topped with banana slices, a vanilla wafer, and soft serve"
+        />
+        <TreatCard
+          name="Next Limited Drop"
+          description="Placeholder: add the next limited-time treat, description, and price."
+          icon="lucide:ice-cream-bowl"
+          tag="Coming Soon"
+          tone="pink"
+          imageLabel="Next limited-time treat photo"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Seasonal specials -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="seasonal bg-sky scoop">
+        <div class="text-center">
+          <span class="eyebrow">Season by Season</span>
+          <h2>Seasonal Specials</h2>
+          <p class="lead lead--center">
+            Florida sunshine calls for cool treats year-round, but some flavors
+            only show up when their season does.
+          </p>
+        </div>
+        <div class="grid grid--4 seasonal__grid">
+          <TreatCard
+            name="Spring Favorites"
+            description="Tres Leches, Mango Vibe, Banana Pudding Bowl, and the P-Co Bowl."
+            tag="Spring"
+            image={photos.menuSpringFavorites}
+            imageAlt="Spring Favorites lineup: Tres Leches, Mango Vibe, Banana Pudding Bowl, and P-Co Bowl"
+            fit="contain"
+          />
+          <TreatCard
+            name="Whipped Peaches & Cream"
+            description="Sweet summer peaches whipped into a creamy Florida heat-beater."
+            tag="Summer"
+            image={photos.treatPeachesCream}
+            imageAlt="Whipped Peaches and Cream shake in a branded Dreamette Dinsmore cup"
+            fit="contain"
+          />
+          <TreatCard
+            name="Pumpkin Cinnamon Cheesecake"
+            description="Cozy autumn flavors in a waffle bowl with caramel drizzle."
+            tag="Fall"
+            image={photos.treatPumpkinCheesecake}
+            imageAlt="Pumpkin Cinnamon Cheesecake waffle bowl with caramel drizzle and cheesecake cubes"
+            fit="contain"
+          />
+          <TreatCard
+            name="Strawberry Eggnog Shake"
+            description="A festive winter favorite, original or strawberry."
+            tag="Winter"
+            image={photos.treatStrawberryEggnog}
+            imageAlt="Strawberry Eggnog Shake winter favorite with whipped cream and nutmeg"
+            fit="contain"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weekly deals -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow eyebrow--butter">Sweet Deals</span>
+        <h2>Weekly Deals</h2>
+        <p class="lead lead--center">
+          Placeholder deal slots. Update these with current promotions.
+        </p>
+      </div>
+      <div class="grid grid--3 deals">
+        <div class="deal-card">
+          <span class="deal-card__day">Placeholder Day</span>
+          <h3>Deal Placeholder #1</h3>
+          <p>Example: kids' cones at a special price. Update with a real weekly deal.</p>
+        </div>
+        <div class="deal-card">
+          <span class="deal-card__day">Placeholder Day</span>
+          <h3>Deal Placeholder #2</h3>
+          <p>Example: family sundae night. Update with a real weekly deal.</p>
+        </div>
+        <div class="deal-card">
+          <span class="deal-card__day">Placeholder Day</span>
+          <h3>Deal Placeholder #3</h3>
+          <p>Example: shake &amp; float combo. Update with a real weekly deal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram featured -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow">As Seen on the 'Gram</span>
+        <h2>Instagram-Featured Items</h2>
+        <p class="lead lead--center">
+          Real deals and drops straight from our feed. Follow
+          {business.instagram.handle} to catch the next one while it's live.
+        </p>
+      </div>
+      <div class="grid grid--3">
+        <TreatCard
+          name="Sweet Swirl Festival"
+          description="Festival-sized dip cones for $0.67, a past event that had the whole Northside lined up."
+          tag="Past Event"
+          image={photos.promoSwirlFestival}
+          imageAlt="Sweet Swirl Festival promo: festival-sized vanilla or blue raspberry dip cones for 67 cents"
+          fit="contain"
+        />
+        <TreatCard
+          name="Back to School Sundaes"
+          description="$1.75 hot fudge or caramel sundaes to kick off the school year."
+          tag="Past Deal"
+          image={photos.promoBackToSchool}
+          imageAlt="Back to School promo: $1.75 hot fudge or caramel sundaes"
+          fit="contain"
+        />
+        <TreatCard
+          name="National Ice Cream Day"
+          description="Buy one, get one free cones. Our way of celebrating the best holiday ever."
+          tag="Past Deal"
+          image={photos.promoNationalIceCreamDay}
+          imageAlt="National Ice Cream Day promo: buy one get one free cone"
+          fit="contain"
+        />
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="Don't Miss the Next Drop"
+    text="New flavors and deals land on Instagram first. Follow along so you never miss a scoop."
+    tone="mint"
+    ctas={[
+      { label: "Follow on Instagram", href: business.instagram.url, variant: "sunny", external: true },
+      { label: "See the Full Menu", href: "/menu/", variant: "outline" },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .spotlight {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .spotlight__flavor {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--berry);
+  }
+
+  .spotlight__copy p {
+    color: var(--choc-soft);
+  }
+
+  .spotlight__copy :global(.btn) {
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 820px) {
+    .spotlight {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .seasonal {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .seasonal__grid {
+    margin-top: 1.75rem;
+  }
+
+  .deals {
+    margin-top: 1.5rem;
+  }
+
+  .deal-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-soft);
+    border-top: 8px solid var(--butter);
+  }
+
+  .deal-card__day {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8a6410;
+    background: var(--butter-soft);
+    border-radius: 999px;
+    padding: 0.2rem 0.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .deal-card p {
+    color: var(--choc-soft);
+    margin: 0;
+  }
+</style>

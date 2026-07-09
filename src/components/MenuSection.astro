@@ -1,0 +1,148 @@
+---
+import { Icon } from "astro-icon/components";
+import type { MenuCategory } from "../data/site";
+
+interface Props {
+  category: MenuCategory;
+}
+
+const { category } = Astro.props;
+---
+
+<section class="menu-section" id={category.id} aria-labelledby={`${category.id}-heading`}>
+  <header class="menu-section__header">
+    <span class="menu-section__icon" aria-hidden="true">
+      <Icon name={category.icon} />
+    </span>
+    <div>
+      <h2 id={`${category.id}-heading`} class="menu-section__title">{category.title}</h2>
+      <p class="menu-section__blurb">{category.blurb}</p>
+    </div>
+  </header>
+
+  <ul class="menu-section__items">
+    {
+      category.items.map((item) => (
+        <li class="menu-item">
+          <div class="menu-item__row">
+            <h3 class="menu-item__name">{item.name}</h3>
+            <span class="menu-item__dots" aria-hidden="true" />
+            {item.price && <span class="menu-item__price">{item.price}</span>}
+          </div>
+          <p class="menu-item__desc">{item.description}</p>
+          {item.tags && (
+            <div class="menu-item__tags">
+              {item.tags.map((tag) => (
+                <span class="menu-item__tag">{tag}</span>
+              ))}
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .menu-section {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    box-shadow: var(--shadow-soft);
+    scroll-margin-top: 6rem;
+  }
+
+  .menu-section__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px dotted var(--pink-soft);
+  }
+
+  .menu-section__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    background: var(--pink-soft);
+    border-radius: 50%;
+    color: var(--berry);
+  }
+
+  .menu-section__icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .menu-section__title {
+    margin-bottom: 0.15rem;
+    font-size: 1.5rem;
+  }
+
+  .menu-section__blurb {
+    margin: 0;
+    color: var(--choc-soft);
+    font-size: 0.95rem;
+  }
+
+  .menu-section__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .menu-item__row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .menu-item__name {
+    font-size: 1.08rem;
+    margin: 0;
+  }
+
+  .menu-item__dots {
+    flex: 1;
+    border-bottom: 2px dotted rgba(70, 41, 42, 0.25);
+    transform: translateY(-4px);
+  }
+
+  .menu-item__price {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--berry);
+    white-space: nowrap;
+  }
+
+  .menu-item__desc {
+    margin: 0.2rem 0 0;
+    color: var(--choc-soft);
+    font-size: 0.95rem;
+  }
+
+  .menu-item__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.4rem;
+  }
+
+  .menu-item__tag {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--berry);
+    background: var(--pink-soft);
+    border-radius: 999px;
+    padding: 0.12rem 0.6rem;
+  }
+</style>

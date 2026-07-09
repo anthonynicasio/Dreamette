@@ -1,0 +1,300 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import AwardBanner from "../components/AwardBanner.astro";
+import ReviewCard from "../components/ReviewCard.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { business, reviews } from "../data/site";
+import { photos } from "../data/photos";
+---
+
+<BaseLayout
+  title="Reviews & Awards | Dreamette Dinsmore, Jax Best Ice Cream 2025"
+  description="Dreamette Dinsmore was voted Jax Best Ice Cream 2025 by News4JAX. Read customer reviews and see why Northside Jacksonville calls us the best ice cream in town."
+>
+  <PageHero
+    eyebrow="The Proof Is in the Scoop"
+    title="Reviews & Awards"
+    lead="We don't like to brag… okay, maybe a little. Jacksonville voted, and we're still smiling about it."
+    tone="butter"
+  />
+
+  <!-- Award spotlight -->
+  <section class="section">
+    <div class="container award-spotlight">
+      <div class="award-spotlight__copy">
+        <span class="eyebrow eyebrow--butter">2025 Winner</span>
+        <h2>Jax Best Ice Cream 2025</h2>
+        <p>
+          News4JAX Insiders nominated and voted, naming Dreamette the
+          <strong>JAXBest 2025 champion for ice cream</strong>, beating out
+          fellow finalists Bruster's, Mayday, and Whit's. News4JAX even
+          stopped by our Dinsmore location to present the award in person.
+        </p>
+        <p>
+          Thank you, Jacksonville. Every scoop we serve is our way of saying
+          it back.
+        </p>
+        <p>
+          <a
+            class="award-spotlight__link"
+            href={business.awardStory.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read the News4JAX story →
+          </a>
+        </p>
+        <AwardBanner />
+      </div>
+      <div class="award-spotlight__media">
+        <Image
+          class="award-spotlight__img"
+          src={photos.awardJaxBest}
+          alt="Dreamette Dinsmore's Instagram announcement celebrating the JaxBest Ice Cream 2025 win"
+          width={640}
+          densities={[1, 2]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Award video -->
+  <section class="section--tight">
+    <div class="container award-video">
+      <div class="text-center">
+        <span class="eyebrow eyebrow--butter">Watch the Surprise</span>
+        <h2>The Moment We Found Out</h2>
+        <p class="lead lead--center">
+          Watch News4JAX surprise the team at the window with the JAXBest 2025
+          award.
+        </p>
+      </div>
+      <div class="award-video__frame">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${business.awardStory.youtubeId}`}
+          title="JAXBest 2025: Dreamette named Best Ice Cream in Jacksonville (News4JAX)"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="award-video__credit">
+        Video by <a href={business.awardStory.url} target="_blank" rel="noopener noreferrer">News4JAX (WJXT)</a>, embedded from their official YouTube channel.
+      </p>
+    </div>
+  </section>
+
+  <!-- Google reviews -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="reviews-wrap bg-pink scoop">
+        <div class="text-center">
+          <span class="eyebrow">From Google Reviews</span>
+          <h2>What Customers Are Saying</h2>
+          <p class="lead lead--center">
+            Real words from real customers, shared on our Google reviews.
+          </p>
+        </div>
+        <div class="grid grid--3 reviews-grid">
+          {
+            reviews.map((r) => (
+              <ReviewCard
+                quote={r.quote}
+                attribution={r.attribution}
+                stars={r.stars}
+                localGuide={r.localGuide}
+              />
+            ))
+          }
+        </div>
+        <p class="reviews-google text-center">
+          <a href={business.mapsUrl} target="_blank" rel="noopener noreferrer">
+            Read more on Google →
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof -->
+  <section class="section">
+    <div class="container text-center">
+      <span class="eyebrow eyebrow--mint">Social Proof</span>
+      <h2>Loved on the 'Gram Too</h2>
+      <p class="lead lead--center">
+        Real smiles from real visits, all shared on
+        {business.instagram.handle}.
+      </p>
+      <div class="grid grid--3 social-grid">
+        <figure class="social-fig">
+          <Image
+            class="social-fig__img"
+            src={photos.communityCottonCandy}
+            alt="A young customer smiling with a cotton candy freeze topped with sprinkles"
+            width={520}
+            densities={[1, 2]}
+          />
+          <figcaption>Cotton candy freeze, extra sprinkles</figcaption>
+        </figure>
+        <figure class="social-fig">
+          <Image
+            class="social-fig__img"
+            src={photos.communityCinnaBerry}
+            alt="A customer admiring her Cinna-Berry Cheesecake Bliss sundae under a blue umbrella"
+            width={520}
+            densities={[1, 2]}
+          />
+          <figcaption>Cinna-Berry Cheesecake Bliss</figcaption>
+        </figure>
+        <figure class="social-fig">
+          <Image
+            class="social-fig__img"
+            src={photos.communityChocolateCone}
+            alt="A happy customer holding a towering chocolate soft serve cone"
+            width={520}
+            densities={[1, 2]}
+          />
+          <figcaption>Chocolate? Oh yeah.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="Taste What the Hype Is About"
+    text="Come see why Jacksonville voted us #1, then leave a review of your own!"
+    tone="mint"
+    ctas={[
+      { label: "Visit Us", href: "/visit/", variant: "sunny" },
+      { label: "View Menu", href: "/menu/", variant: "outline" },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .award-spotlight {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  @media (max-width: 820px) {
+    .award-spotlight {
+      grid-template-columns: 1fr;
+    }
+
+    .award-spotlight__media {
+      max-width: 380px;
+      margin-inline: auto;
+    }
+  }
+
+  .award-spotlight__copy p {
+    color: var(--choc-soft);
+  }
+
+  .award-spotlight__copy :global(.award) {
+    margin-top: 0.75rem;
+  }
+
+  .award-spotlight__link {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--berry);
+    text-decoration: none;
+  }
+
+  .award-spotlight__link:hover {
+    text-decoration: underline;
+  }
+
+  .award-video__frame {
+    position: relative;
+    max-width: 860px;
+    margin: 1.75rem auto 0;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-pop);
+    background: var(--choc);
+  }
+
+  .award-video__frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .award-video__credit {
+    max-width: 860px;
+    margin: 0.75rem auto 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--choc-soft);
+  }
+
+  .award-video__credit a {
+    color: var(--berry);
+    font-weight: 700;
+  }
+
+  .reviews-wrap {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .reviews-grid {
+    margin-top: 2rem;
+  }
+
+  .reviews-google {
+    margin-top: 1.75rem;
+  }
+
+  .reviews-google a {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--berry);
+    text-decoration: none;
+  }
+
+  .reviews-google a:hover {
+    text-decoration: underline;
+  }
+
+  .social-grid {
+    margin-top: 1.75rem;
+  }
+
+  .award-spotlight__img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .social-fig {
+    margin: 0;
+  }
+
+  .social-fig__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .social-fig figcaption {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 0.6rem;
+  }
+</style>

@@ -1,0 +1,281 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import MapPlaceholder from "../components/MapPlaceholder.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { business, hours, hoursNote } from "../data/site";
+import { photos } from "../data/photos";
+---
+
+<BaseLayout
+  title="Visit Us | Dreamette Dinsmore, Ice Cream Near Dunn Ave, Jacksonville FL"
+  description="Find Dreamette Dinsmore at 6755 Dunn Ave Suite 325, Jacksonville, FL 32219, serving Dinsmore and Northside Jacksonville. Hours, directions, parking, and everything you need for your visit."
+>
+  <PageHero
+    eyebrow="Come See Us"
+    title="Visit Dreamette Dinsmore"
+    lead="We're right on Dunn Ave in the heart of Dinsmore, an easy stop for anyone on Jacksonville's Northside craving something sweet."
+    tone="sky"
+  />
+
+  <!-- Address + map -->
+  <section class="section">
+    <div class="container visit-grid">
+      <div class="visit-info">
+        <h2>Where to Find Us</h2>
+        <address class="visit-info__address">
+          <strong>Dreamette Dinsmore</strong><br />
+          {business.address.street}<br />
+          {business.address.city}, {business.address.state} {business.address.zip}
+        </address>
+        <div class="visit-info__ctas">
+          <Button href={business.mapsUrl} variant="primary" size="md" external>
+            Get Directions
+          </Button>
+          <Button href={business.instagram.url} variant="outline" size="md" external>
+            {business.instagram.handle}
+          </Button>
+        </div>
+
+        <h3 class="visit-info__hours-title">Hours</h3>
+        <ul class="visit-info__hours">
+          {
+            hours.map((h) => (
+              <li>
+                <span>{h.days}</span>
+                <span>{h.time}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="visit-info__note">{hoursNote}</p>
+      </div>
+      <MapPlaceholder />
+    </div>
+  </section>
+
+  <!-- Parking & location notes -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="notes bg-butter scoop">
+        <div class="text-center">
+          <span class="eyebrow eyebrow--butter">Good to Know</span>
+          <h2>Parking &amp; Location Notes</h2>
+        </div>
+        <div class="grid grid--3 notes__grid">
+          <div class="note-card">
+            <span class="note-card__icon" aria-hidden="true"><Icon name="lucide:car" /></span>
+            <h3>Parking</h3>
+            <p>
+              Free parking lot with plenty of spaces, right in the plaza at
+              6755 Dunn Ave. Park wherever's open and walk on up.
+            </p>
+          </div>
+          <div class="note-card">
+            <span class="note-card__icon" aria-hidden="true"><Icon name="lucide:compass" /></span>
+            <h3>Finding Us</h3>
+            <p>
+              We're a walk-up window at Suite 325 in the shopping plaza on
+              Dunn Ave. Order at the window, then grab a spot at our outdoor
+              seating and enjoy.
+            </p>
+          </div>
+          <div class="note-card">
+            <span class="note-card__icon" aria-hidden="true"><Icon name="lucide:accessibility" /></span>
+            <h3>Accessibility</h3>
+            <p>
+              (Placeholder: add notes about accessible parking, entrances,
+              and service.)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Neighborhood -->
+  <section class="section">
+    <div class="container neighborhood">
+      <div class="neighborhood__text">
+        <span class="eyebrow">Our Corner of Jax</span>
+        <h2>Proudly Serving Dinsmore &amp; the Northside</h2>
+        <p>
+          Dreamette Dinsmore sits in the historic Dinsmore community on
+          Jacksonville's Northside, just off Dunn Ave and a quick trip from
+          Oceanway, Garden City, Highlands, and neighborhoods all across North
+          Jacksonville.
+        </p>
+        <p>
+          Whether you're heading home from work, wrapping up a game at the
+          park, or making a special trip across town (worth it!), we're easy
+          to reach and always happy to see you.
+        </p>
+        <ul class="neighborhood__tags" aria-label="Areas we serve">
+          <li>Dinsmore</li>
+          <li>Dunn Ave</li>
+          <li>Northside Jacksonville</li>
+          <li>North Jacksonville</li>
+          <li>Jacksonville, FL</li>
+        </ul>
+      </div>
+      <div class="neighborhood__media">
+        <Image
+          class="neighborhood__img"
+          src={photos.storefrontSpringBreak}
+          alt="The Dreamette Dinsmore storefront with its order window, menu boards, and chalk art on the sidewalk"
+          width={720}
+          densities={[1, 2]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="See You at the Window"
+    text="Check the menu before you come, or follow us on Instagram for today's flavors."
+    ctas={[
+      { label: "View Menu", href: "/menu/", variant: "sunny" },
+      { label: "Follow on Instagram", href: business.instagram.url, variant: "outline", external: true },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+
+  @media (max-width: 820px) {
+    .visit-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .visit-info__address {
+    font-style: normal;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+
+  .visit-info__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .visit-info__hours-title {
+    margin-bottom: 0.5rem;
+  }
+
+  .visit-info__hours {
+    list-style: none;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    max-width: 24rem;
+  }
+
+  .visit-info__hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.3rem;
+    font-weight: 600;
+    border-bottom: 2px dotted var(--pink-soft);
+  }
+
+  .visit-info__note {
+    font-size: 0.85rem;
+    color: var(--choc-soft);
+  }
+
+  .notes {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .notes__grid {
+    margin-top: 1.75rem;
+  }
+
+  .note-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+  }
+
+  .note-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    background: var(--butter-soft);
+    border-radius: 50%;
+    color: var(--berry);
+    margin-bottom: 0.6rem;
+  }
+
+  .note-card__icon svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .note-card p {
+    color: var(--choc-soft);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .neighborhood {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  @media (max-width: 820px) {
+    .neighborhood {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .neighborhood__text p {
+    color: var(--choc-soft);
+  }
+
+  .neighborhood__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .neighborhood__tags {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .neighborhood__tags li {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--mint-deep);
+    background: var(--mint-soft);
+    border-radius: 999px;
+    padding: 0.3rem 1rem;
+  }
+</style>

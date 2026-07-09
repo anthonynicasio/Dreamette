@@ -1,0 +1,315 @@
+/* ============================================
+   Dreamette Dinsmore Global Styles
+   Playful, pastel, ice-cream-parlor design system
+   ============================================ */
+
+:root {
+  /* Palette: soft pastels + creamy neutrals */
+  --cream: #fff9f2;
+  --cream-deep: #fdf1e3;
+  --pink-soft: #ffe1ec;
+  --pink: #f26ba0;
+  --berry: #d9447f;
+  --berry-deep: #b32e65;
+  --mint-soft: #d7f3e7;
+  --mint: #59c9a5;
+  --mint-deep: #21806a;
+  --butter-soft: #fff3cd;
+  --butter: #ffd66b;
+  --sky-soft: #dcf0fa;
+  --sky: #7fc8e8;
+  --choc: #46292a;
+  --choc-soft: #6e4f4b;
+  --waffle: #e8b878;
+  --waffle-deep: #d49a52;
+  --white: #ffffff;
+
+  /* Type */
+  --font-display: "Baloo 2", "Comic Sans MS", cursive;
+  --font-body: "Nunito", "Segoe UI", sans-serif;
+
+  /* Shape + shadow */
+  --radius-sm: 14px;
+  --radius: 24px;
+  --radius-lg: 40px;
+  --shadow-soft: 0 6px 24px rgba(70, 41, 42, 0.1);
+  --shadow-pop: 0 10px 30px rgba(217, 68, 127, 0.22);
+
+  --container: 1120px;
+}
+
+/* ---------- Reset-ish ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--choc);
+  background-color: var(--cream);
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--choc);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--berry);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  width: min(var(--container), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(3rem, 8vw, 5.5rem);
+}
+
+.section--tight {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Rounded, scooped section backgrounds */
+.scoop {
+  border-radius: var(--radius-lg);
+}
+
+.bg-pink {
+  background: var(--pink-soft);
+}
+.bg-mint {
+  background: var(--mint-soft);
+}
+.bg-butter {
+  background: var(--butter-soft);
+}
+.bg-sky {
+  background: var(--sky-soft);
+}
+.bg-cream-deep {
+  background: var(--cream-deep);
+}
+
+/* ---------- Waffle cone pattern ---------- */
+.waffle-pattern {
+  background-color: var(--waffle);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 14px,
+      rgba(140, 84, 34, 0.25) 14px,
+      rgba(140, 84, 34, 0.25) 17px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 14px,
+      rgba(140, 84, 34, 0.25) 14px,
+      rgba(140, 84, 34, 0.25) 17px
+    );
+}
+
+.waffle-edge {
+  position: relative;
+}
+
+.waffle-edge::after {
+  content: "";
+  display: block;
+  height: 18px;
+  background-color: var(--waffle);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(140, 84, 34, 0.3) 10px,
+      rgba(140, 84, 34, 0.3) 13px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(140, 84, 34, 0.3) 10px,
+      rgba(140, 84, 34, 0.3) 13px
+    );
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* ---------- Sprinkle confetti pattern ----------
+   Real sprinkle shapes: rounded capsules at varied angles plus tiny
+   nonpareil dots, drawn as an inline SVG tile so the repeat stays organic. */
+.sprinkle-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg opacity='0.6'%3E%3Crect x='28' y='46' width='18' height='6' rx='3' fill='%23f26ba0' transform='rotate(-24 37 49)'/%3E%3Crect x='118' y='22' width='16' height='5.5' rx='2.75' fill='%2359c9a5' transform='rotate(15 127 25)'/%3E%3Crect x='208' y='58' width='18' height='6' rx='3' fill='%23ffd66b' transform='rotate(40 217 61)'/%3E%3Crect x='306' y='30' width='16' height='5.5' rx='2.75' fill='%237fc8e8' transform='rotate(-12 315 33)'/%3E%3Crect x='378' y='84' width='18' height='6' rx='3' fill='%23d9447f' transform='rotate(28 387 87)'/%3E%3Crect x='64' y='130' width='18' height='6' rx='3' fill='%237fc8e8' transform='rotate(60 73 133)'/%3E%3Crect x='160' y='112' width='16' height='5.5' rx='2.75' fill='%23d9447f' transform='rotate(-35 169 115)'/%3E%3Crect x='262' y='132' width='18' height='6' rx='3' fill='%23f26ba0' transform='rotate(12 271 135)'/%3E%3Crect x='352' y='168' width='16' height='5.5' rx='2.75' fill='%2359c9a5' transform='rotate(-50 361 171)'/%3E%3Crect x='24' y='226' width='18' height='6' rx='3' fill='%23ffd66b' transform='rotate(18 33 229)'/%3E%3Crect x='120' y='208' width='16' height='5.5' rx='2.75' fill='%237fc8e8' transform='rotate(-60 129 211)'/%3E%3Crect x='216' y='232' width='18' height='6' rx='3' fill='%2359c9a5' transform='rotate(30 225 235)'/%3E%3Crect x='312' y='246' width='16' height='5.5' rx='2.75' fill='%23ffd66b' transform='rotate(-18 321 249)'/%3E%3Crect x='70' y='310' width='18' height='6' rx='3' fill='%23d9447f' transform='rotate(-40 79 313)'/%3E%3Crect x='170' y='322' width='16' height='5.5' rx='2.75' fill='%23f26ba0' transform='rotate(22 179 325)'/%3E%3Crect x='270' y='330' width='18' height='6' rx='3' fill='%237fc8e8' transform='rotate(55 279 333)'/%3E%3Crect x='368' y='318' width='16' height='5.5' rx='2.75' fill='%23f26ba0' transform='rotate(-30 377 321)'/%3E%3Crect x='30' y='388' width='18' height='6' rx='3' fill='%2359c9a5' transform='rotate(35 39 391)'/%3E%3Crect x='130' y='396' width='16' height='5.5' rx='2.75' fill='%23ffd66b' transform='rotate(-15 139 399)'/%3E%3Crect x='232' y='404' width='18' height='6' rx='3' fill='%23d9447f' transform='rotate(45 241 407)'/%3E%3Crect x='330' y='392' width='16' height='5.5' rx='2.75' fill='%2359c9a5' transform='rotate(-55 339 395)'/%3E%3Ccircle cx='90' cy='70' r='3.5' fill='%23d9447f'/%3E%3Ccircle cx='250' cy='90' r='3' fill='%2359c9a5'/%3E%3Ccircle cx='20' cy='160' r='3' fill='%23f26ba0'/%3E%3Ccircle cx='330' cy='110' r='3.5' fill='%23ffd66b'/%3E%3Ccircle cx='190' cy='170' r='3' fill='%237fc8e8'/%3E%3Ccircle cx='390' cy='230' r='3' fill='%23f26ba0'/%3E%3Ccircle cx='60' cy='260' r='3' fill='%2359c9a5'/%3E%3Ccircle cx='270' cy='280' r='3.5' fill='%23ffd66b'/%3E%3Ccircle cx='150' cy='260' r='3' fill='%23d9447f'/%3E%3Ccircle cx='390' cy='30' r='3' fill='%2359c9a5'/%3E%3Ccircle cx='210' cy='360' r='3' fill='%237fc8e8'/%3E%3Ccircle cx='60' cy='30' r='3' fill='%23ffd66b'/%3E%3Ccircle cx='320' cy='360' r='3' fill='%23d9447f'/%3E%3Ccircle cx='110' cy='350' r='3.5' fill='%237fc8e8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 420px 420px;
+  background-repeat: repeat;
+}
+
+/* Sprinkle divider bar */
+.sprinkle-divider {
+  height: 10px;
+  border: none;
+  margin: 0;
+  background-image:
+    linear-gradient(90deg, var(--pink) 0 14px, transparent 14px 26px),
+    linear-gradient(90deg, var(--mint) 0 14px, transparent 14px 26px),
+    linear-gradient(90deg, var(--butter) 0 14px, transparent 14px 26px),
+    linear-gradient(90deg, var(--sky) 0 14px, transparent 14px 26px);
+  background-size:
+    104px 4px,
+    104px 4px,
+    104px 4px,
+    104px 4px;
+  background-position:
+    0 3px,
+    26px 3px,
+    52px 3px,
+    78px 3px;
+  background-repeat: repeat-x;
+}
+
+/* ---------- Utility ---------- */
+.text-center {
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--berry);
+  background: var(--pink-soft);
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+}
+
+.eyebrow--mint {
+  color: var(--mint-deep);
+  background: var(--mint-soft);
+}
+
+.eyebrow--butter {
+  color: #8a6410;
+  background: var(--butter-soft);
+}
+
+.lead {
+  font-size: 1.2rem;
+  color: var(--choc-soft);
+  max-width: 46rem;
+}
+
+.lead--center {
+  margin-inline: auto;
+}
+
+/* Card grids */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+
+.grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+.grid--4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+}
+
+/* ---------- Forms ---------- */
+.form-note {
+  font-size: 0.95rem;
+  background: var(--butter-soft);
+  border: 2px dashed var(--butter);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  color: #6b4e0d;
+}
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

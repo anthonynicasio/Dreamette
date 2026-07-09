@@ -1,0 +1,92 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  quote: string;
+  attribution: string;
+  stars?: number;
+  localGuide?: boolean;
+}
+
+const { quote, attribution, stars = 5, localGuide = false } = Astro.props;
+---
+
+<article class="review-card">
+  <span class="review-card__badge" aria-hidden="true">
+    <Icon name="lucide:cherry" />
+  </span>
+  <div class="review-card__stars" aria-label={`${stars} out of 5 stars`}>
+    {"★".repeat(stars)}{"☆".repeat(5 - stars)}
+  </div>
+  <blockquote class="review-card__quote">
+    <p>“{quote}”</p>
+  </blockquote>
+  <p class="review-card__attribution">
+    {attribution}
+    {localGuide && <span class="review-card__guide"> · Google Local Guide</span>}
+  </p>
+</article>
+
+<style>
+  .review-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .review-card__badge {
+    position: absolute;
+    top: -16px;
+    right: 18px;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    background: var(--pink-soft);
+    border-radius: 50%;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .review-card__badge svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--berry);
+  }
+
+  .review-card__stars {
+    color: var(--butter);
+    font-size: 1.25rem;
+    letter-spacing: 0.15em;
+    text-shadow: 0 1px 0 rgba(140, 100, 16, 0.35);
+    margin-bottom: 0.6rem;
+  }
+
+  .review-card__quote {
+    margin: 0;
+    flex: 1;
+  }
+
+  .review-card__quote p {
+    font-size: 1.02rem;
+    color: var(--choc);
+    margin: 0 0 0.9rem;
+  }
+
+  .review-card__attribution {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--berry);
+    font-size: 0.95rem;
+  }
+
+  .review-card__guide {
+    font-weight: 600;
+    color: var(--choc-soft);
+    font-size: 0.82rem;
+  }
+</style>

@@ -1,0 +1,124 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import ImagePlaceholder from "./ImagePlaceholder.astro";
+
+interface Props {
+  name: string;
+  description: string;
+  icon?: string;
+  imageLabel?: string;
+  tone?: "pink" | "mint" | "butter" | "sky";
+  tag?: string;
+  /** Real photo from Instagram/Google. Falls back to a labeled placeholder. */
+  image?: ImageMetadata;
+  imageAlt?: string;
+  /**
+   * "cover" crops the photo to a square (good for photos).
+   * "contain" shows the whole graphic uncropped (use for posters with text).
+   */
+  fit?: "cover" | "contain";
+  /** object-position for cover mode, e.g. "center 70%". */
+  position?: string;
+}
+
+const {
+  name,
+  description,
+  icon = "lucide:ice-cream-bowl",
+  imageLabel,
+  tone = "pink",
+  tag,
+  image,
+  imageAlt,
+  fit = "cover",
+  position = "center",
+} = Astro.props;
+---
+
+<article class="treat-card">
+  {
+    image ? (
+      <Image
+        class:list={["treat-card__img", { "treat-card__img--contain": fit === "contain" }]}
+        src={image}
+        alt={imageAlt ?? name}
+        width={640}
+        densities={[1, 2]}
+        style={`object-position: ${position};`}
+      />
+    ) : (
+      <ImagePlaceholder
+        label={imageLabel ?? name}
+        source="instagram"
+        icon={icon}
+        ratio="1 / 1"
+        tone={tone}
+      />
+    )
+  }
+  <div class="treat-card__body">
+    {tag && <span class="treat-card__tag">{tag}</span>}
+    <h3 class="treat-card__name">{name}</h3>
+    <p class="treat-card__desc">{description}</p>
+  </div>
+</article>
+
+<style>
+  .treat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 0.9rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .treat-card:hover {
+    transform: translateY(-5px) rotate(-0.5deg);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .treat-card__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  /* Posters and text-heavy graphics: never crop, letterbox on cream instead */
+  .treat-card__img--contain {
+    object-fit: contain;
+    background: var(--cream-deep);
+  }
+
+  .treat-card__body {
+    padding: 1rem 0.5rem 0.5rem;
+  }
+
+  .treat-card__tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--mint-deep);
+    background: var(--mint-soft);
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .treat-card__name {
+    margin-bottom: 0.35rem;
+  }
+
+  .treat-card__desc {
+    color: var(--choc-soft);
+    font-size: 0.98rem;
+    margin: 0;
+  }
+</style>

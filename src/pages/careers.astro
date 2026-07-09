@@ -1,0 +1,278 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { photos } from "../data/photos";
+
+const roles = [
+  {
+    icon: "lucide:ice-cream-cone",
+    title: "Team Member",
+    text: "The heart of the shop: scooping, swirling, and spreading joy at the window.",
+  },
+  {
+    icon: "lucide:banknote",
+    title: "Cashier",
+    text: "Friendly faces who keep the line moving and every guest smiling.",
+  },
+  {
+    icon: "lucide:ice-cream-bowl",
+    title: "Ice Cream Server",
+    text: "Master the dip top, perfect the swirl, and build sundaes worth photographing.",
+  },
+  {
+    icon: "lucide:star",
+    title: "Shift Lead",
+    text: "Keep the crew energized and the shop running smoothly during your shift.",
+  },
+  {
+    icon: "lucide:sun",
+    title: "Part-Time / Seasonal",
+    text: "Perfect for students and summer-lovers. Flexible hours, all the fun.",
+  },
+];
+
+const perks = [
+  { icon: "lucide:smile", title: "Fun Comes First", text: "You'll be serving happiness for a living. Hard to beat that." },
+  { icon: "lucide:clock", title: "Flexible Scheduling", text: "School, family, life: we work with your schedule." },
+  { icon: "lucide:house", title: "Neighborhood Vibes", text: "Work where you live and serve the community you love." },
+  { icon: "lucide:trending-up", title: "Room to Grow", text: "Learn real skills and grow with a proud local business." },
+];
+---
+
+<BaseLayout
+  title="Careers | Join the Dreamette Dinsmore Team in Jacksonville, FL"
+  description="Join the team at Dreamette Dinsmore, a Black-owned ice cream shop in Northside Jacksonville. Now welcoming applications for team members, cashiers, servers, shift leads, and seasonal roles."
+>
+  <PageHero
+    eyebrow="Join the Fam"
+    title="Work Where the Sprinkles Are"
+    lead="We're looking for friendly, energetic people who love making someone's day. If that sounds like you, come scoop with us!"
+    tone="butter"
+  >
+    <a class="hero-jump" href="#apply">Apply Now ↓</a>
+  </PageHero>
+
+  <!-- Why work here -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow">Why Work Here</span>
+        <h2>The Sweetest Job on the Northside</h2>
+      </div>
+      <div class="grid grid--4 perks">
+        {
+          perks.map((p) => (
+            <div class="perk-card">
+              <span class="perk-card__icon" aria-hidden="true">
+                <Icon name={p.icon} />
+              </span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Roles -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="roles bg-pink scoop">
+        <div class="text-center">
+          <span class="eyebrow">Open Roles</span>
+          <h2>Positions We Hire For</h2>
+          <p class="lead lead--center">
+            Openings vary through the year. Apply below and tell us which role
+            fits you best.
+          </p>
+        </div>
+        <div class="grid grid--3 roles__grid">
+          {
+            roles.map((r) => (
+              <div class="role-card">
+                <span class="role-card__icon" aria-hidden="true">
+                  <Icon name={r.icon} />
+                </span>
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team culture -->
+  <section class="section">
+    <div class="container culture">
+      <div class="culture__text">
+        <span class="eyebrow eyebrow--mint">Team Culture</span>
+        <h2>Good People, Good Vibes, Great Ice Cream</h2>
+        <p>
+          Our crew is the secret ingredient. We laugh a lot, we hype each
+          other up, and we take real pride in being part of a Black-owned
+          business that means something to this neighborhood.
+        </p>
+        <p>
+          Whether you're taking your first job or adding hours around school,
+          you'll be part of a team that treats you like family, because
+          around here, you are.
+        </p>
+      </div>
+      <div class="culture__media">
+        <Image
+          class="culture__img"
+          src={photos.teamGroupNight}
+          alt="Dreamette Dinsmore team members in aprons posing with a group of happy customers outside the shop at night"
+          width={720}
+          densities={[1, 2]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Application form -->
+  <section class="section--tight" id="apply">
+    <div class="container apply-wrap">
+      <InquiryForm
+        title="Job Application"
+        submitLabel="Submit Application"
+        note="Application form placeholder: connect to a form service or applicant email before launch."
+        fields={[
+          { label: "Your Name", name: "name", required: true, placeholder: "First & last name" },
+          { label: "Email", name: "email", type: "email", required: true, placeholder: "you@example.com" },
+          { label: "Phone", name: "phone", type: "tel", placeholder: "(904) 555-0000" },
+          {
+            label: "Role You're Interested In",
+            name: "role",
+            type: "select",
+            required: true,
+            options: [
+              "Team Member",
+              "Cashier",
+              "Ice Cream Server",
+              "Shift Lead",
+              "Part-Time / Seasonal",
+            ],
+          },
+          { label: "Availability", name: "availability", placeholder: "e.g. weekends, after 3pm" },
+          {
+            label: "Tell Us About Yourself",
+            name: "about",
+            type: "textarea",
+            placeholder: "Why do you want to join the Dreamette Dinsmore team?",
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <CtaSection
+    title="Come Make Someone's Day"
+    text="Every shift ends with sprinkles on it. Apply today and join the sweetest team in Jacksonville."
+    ctas={[
+      { label: "Apply Now", href: "#apply", variant: "sunny" },
+      { label: "Questions? Contact Us", href: "/contact/", variant: "outline" },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .hero-jump {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--berry);
+    background: var(--white);
+    border-radius: 999px;
+    padding: 0.6rem 1.5rem;
+    text-decoration: none;
+    box-shadow: var(--shadow-soft);
+    margin-top: 0.75rem;
+  }
+
+  .hero-jump:hover {
+    background: var(--pink-soft);
+  }
+
+  .perks {
+    margin-top: 1.75rem;
+  }
+
+  .perk-card,
+  .role-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+  }
+
+  .perk-card__icon,
+  .role-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    background: var(--butter-soft);
+    border-radius: 50%;
+    color: var(--berry);
+    margin-bottom: 0.6rem;
+  }
+
+  .perk-card__icon svg,
+  .role-card__icon svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .perk-card p,
+  .role-card p {
+    color: var(--choc-soft);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .roles {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .roles__grid {
+    margin-top: 1.75rem;
+  }
+
+  .culture {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .culture__text p {
+    color: var(--choc-soft);
+  }
+
+  @media (max-width: 820px) {
+    .culture {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .culture__img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .apply-wrap {
+    max-width: 800px;
+    scroll-margin-top: 6rem;
+  }
+</style>

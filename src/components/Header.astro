@@ -1,0 +1,210 @@
+---
+import { Icon } from "astro-icon/components";
+import { business, navLinks } from "../data/site";
+import Button from "./Button.astro";
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? currentPath === "/" : currentPath.startsWith(href);
+---
+
+<header class="header">
+  <div class="header__inner container">
+    <a class="brand" href="/" aria-label="Dreamette Dinsmore home">
+      <Icon class="brand__cone" name="lucide:ice-cream-cone" aria-hidden="true" />
+      <span class="brand__text">
+        <span class="brand__name">Dreamette</span>
+        <span class="brand__location">Dinsmore</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="nav__toggle-bar" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <ul class="nav__list" id="nav-menu">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                class:list={["nav__link", { "nav__link--active": isActive(link.href) }]}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav__cta">
+          <Button href={business.instagram.url} variant="primary" size="sm" external>
+            Follow Us
+          </Button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div class="sprinkle-divider" aria-hidden="true"></div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".nav__toggle");
+  const menu = document.querySelector<HTMLUListElement>(".nav__list");
+
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    menu?.classList.toggle("nav__list--open", !open);
+  });
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    box-shadow: 0 2px 12px rgba(70, 41, 42, 0.08);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.65rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .brand__cone {
+    width: 2rem;
+    height: 2rem;
+    color: var(--berry);
+    transform: rotate(-8deg);
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.45rem;
+    color: var(--berry);
+  }
+
+  .brand__location {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--mint-deep);
+  }
+
+  .nav__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: var(--pink-soft);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.8rem;
+    cursor: pointer;
+  }
+
+  .nav__toggle-bar {
+    width: 22px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--berry);
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav__link {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--choc);
+    text-decoration: none;
+    padding: 0.4rem 0.6rem;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .nav__link:hover {
+    background: var(--pink-soft);
+    color: var(--berry);
+  }
+
+  .nav__link--active {
+    background: var(--berry);
+    color: var(--white);
+  }
+
+  .nav__cta {
+    margin-left: 0.5rem;
+  }
+
+  @media (max-width: 1023px) {
+    .nav__toggle {
+      display: flex;
+    }
+
+    .nav__list {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      background: var(--white);
+      padding: 1rem 1.25rem 1.5rem;
+      box-shadow: 0 14px 24px rgba(70, 41, 42, 0.15);
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    .nav__list--open {
+      display: flex;
+    }
+
+    .nav__link {
+      display: block;
+      font-size: 1.1rem;
+      padding: 0.6rem 0.9rem;
+    }
+
+    .nav__cta {
+      margin: 0.75rem 0 0;
+    }
+  }
+</style>

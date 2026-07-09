@@ -1,0 +1,334 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import InquiryForm from "../components/InquiryForm.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { photos } from "../data/photos";
+
+const services = [
+  {
+    icon: "lucide:cake",
+    title: "Birthday Parties",
+    text: "Make the big day extra sweet with sundae bars, cone stations, and party-sized smiles.",
+  },
+  {
+    icon: "lucide:graduation-cap",
+    title: "School Events",
+    text: "Field days, fundraisers, teacher appreciation: we love treating Jacksonville's students.",
+  },
+  {
+    icon: "lucide:church",
+    title: "Church Events",
+    text: "Fellowship is sweeter with soft serve. Perfect for picnics, youth nights, and celebrations.",
+  },
+  {
+    icon: "lucide:party-popper",
+    title: "Community Events",
+    text: "Block parties, festivals, and Northside gatherings. Count us in for the whole neighborhood.",
+  },
+  {
+    icon: "lucide:briefcase",
+    title: "Office Parties",
+    text: "Boost morale the delicious way. Ice cream breaks beat coffee breaks every time.",
+  },
+  {
+    icon: "lucide:users",
+    title: "Family Gatherings",
+    text: "Reunions, graduations, baby showers: if the family's together, dessert should be too.",
+  },
+];
+---
+
+<BaseLayout
+  title="Catering & Events | Dreamette Dinsmore, Ice Cream Catering in Jacksonville"
+  description="Book Dreamette Dinsmore for birthday parties, school events, church gatherings, office parties, and community celebrations across Jacksonville, FL. Start your ice cream catering inquiry today."
+>
+  <PageHero
+    eyebrow="Let's Party"
+    title="Catering & Events"
+    lead="From birthday bashes to block parties, we bring award-winning ice cream and big smiles to events all over Jacksonville. Tell us about yours!"
+    tone="sky"
+  >
+    <a class="hero-jump" href="#inquiry">Start an Inquiry ↓</a>
+  </PageHero>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow">What We Cater</span>
+        <h2>Events We Love to Sweeten</h2>
+      </div>
+      <div class="grid grid--3 services">
+        {
+          services.map((s) => (
+            <div class="service-card">
+              <span class="service-card__icon" aria-hidden="true">
+                <Icon name={s.icon} />
+              </span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Event examples -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="examples bg-mint scoop">
+        <div class="text-center">
+          <span class="eyebrow eyebrow--mint">Sweet Memories</span>
+          <h2>Moments We've Made Sweeter</h2>
+          <p class="lead lead--center">
+            Celebrations big and small, straight from our Instagram:
+            marathon finishes, family Sundays, and sunset hangouts.
+          </p>
+        </div>
+        <div class="grid grid--3 examples__grid">
+          <figure class="example-fig">
+            <Image
+              class="example-fig__img"
+              src={photos.communityRiverRun}
+              alt="Two Gate River Run finishers celebrating with ice cream under a blue umbrella outside Dreamette Dinsmore"
+              width={520}
+              densities={[1, 2]}
+            />
+            <figcaption>Gate River Run celebrations</figcaption>
+          </figure>
+          <figure class="example-fig">
+            <Image
+              class="example-fig__img"
+              src={photos.communityFamily}
+              alt="A family of six enjoying ice cream cups together outside Dreamette Dinsmore"
+              width={520}
+              densities={[1, 2]}
+            />
+            <figcaption>Family Sunday outings</figcaption>
+          </figure>
+          <figure class="example-fig">
+            <Image
+              class="example-fig__img"
+              src={photos.communityKidsSunset}
+              alt="A group of kids holding up their treats at sunset outside Dreamette Dinsmore"
+              width={520}
+              densities={[1, 2]}
+            />
+            <figcaption>Golden-hour group treats</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="eyebrow eyebrow--butter">Easy as 1-2-3</span>
+        <h2>How It Works</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">1</span>
+          <h3>Tell Us About Your Event</h3>
+          <p>Fill out the inquiry form below with your date, location, and headcount.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">2</span>
+          <h3>We'll Plan the Sweetness</h3>
+          <p>We'll reach out to talk treats, packages, and details that fit your celebration.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">3</span>
+          <h3>Party Time</h3>
+          <p>We show up with the ice cream and the joy. You take the credit.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Inquiry form -->
+  <section class="section--tight" id="inquiry">
+    <div class="container inquiry-wrap">
+      <InquiryForm
+        title="Event Inquiry"
+        submitLabel="Request Event Info"
+        fields={[
+          { label: "Your Name", name: "name", required: true, placeholder: "First & last name" },
+          { label: "Email", name: "email", type: "email", required: true, placeholder: "you@example.com" },
+          { label: "Phone", name: "phone", type: "tel", placeholder: "(904) 555-0000" },
+          {
+            label: "Event Type",
+            name: "event-type",
+            type: "select",
+            required: true,
+            options: [
+              "Birthday Party",
+              "School Event",
+              "Church Event",
+              "Community Event",
+              "Office Party",
+              "Family Gathering",
+              "Other Celebration",
+            ],
+          },
+          { label: "Event Date", name: "date", type: "date" },
+          { label: "Estimated Guests", name: "guests", placeholder: "e.g. 50" },
+          {
+            label: "Tell Us About Your Event",
+            name: "details",
+            type: "textarea",
+            placeholder: "Location, theme, favorite treats... the more the sweeter!",
+          },
+        ]}
+      />
+    </div>
+  </section>
+
+  <CtaSection
+    title="Got a Date in Mind?"
+    text="Popular weekends book up fast. Reach out early and let's make it sweet."
+    tone="mint"
+    ctas={[
+      { label: "Start an Inquiry", href: "#inquiry", variant: "sunny" },
+      { label: "Contact Us", href: "/contact/", variant: "outline" },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .hero-jump {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--berry);
+    background: var(--white);
+    border-radius: 999px;
+    padding: 0.6rem 1.5rem;
+    text-decoration: none;
+    box-shadow: var(--shadow-soft);
+    margin-top: 0.75rem;
+  }
+
+  .hero-jump:hover {
+    background: var(--pink-soft);
+  }
+
+  .services {
+    margin-top: 1.75rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+    transition: transform 0.18s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .service-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    background: var(--sky-soft);
+    border-radius: 50%;
+    color: var(--berry);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card__icon svg {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .service-card p {
+    color: var(--choc-soft);
+    margin: 0;
+    font-size: 0.98rem;
+  }
+
+  .examples {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .examples__grid {
+    margin-top: 1.75rem;
+  }
+
+  .example-fig {
+    margin: 0;
+  }
+
+  .example-fig__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .example-fig figcaption {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: center;
+    margin-top: 0.6rem;
+    color: var(--choc);
+  }
+
+  .steps {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 1.5rem;
+    counter-reset: step;
+  }
+
+  .step {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+  }
+
+  .step__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--berry);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .step p {
+    color: var(--choc-soft);
+    margin: 0;
+    font-size: 0.98rem;
+  }
+
+  .inquiry-wrap {
+    max-width: 800px;
+    scroll-margin-top: 6rem;
+  }
+</style>

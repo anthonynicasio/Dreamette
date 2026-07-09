@@ -1,0 +1,160 @@
+---
+/**
+ * Form placeholder, not wired to a backend yet.
+ * Connect to a form service (Formspree, Netlify Forms, etc.) or an email
+ * handler before launch.
+ */
+interface Field {
+  label: string;
+  name: string;
+  type?: "text" | "email" | "tel" | "date" | "textarea" | "select";
+  options?: string[];
+  required?: boolean;
+  placeholder?: string;
+}
+
+interface Props {
+  title: string;
+  fields: Field[];
+  submitLabel?: string;
+  note?: string;
+}
+
+const {
+  title,
+  fields,
+  submitLabel = "Send Inquiry",
+  note = "Form placeholder: connect this form to a form service or email handler before launch.",
+} = Astro.props;
+---
+
+<form class="inquiry-form" aria-label={title} onsubmit="return false;">
+  <h3 class="inquiry-form__title">{title}</h3>
+  <p class="form-note">{note}</p>
+
+  <div class="inquiry-form__fields">
+    {
+      fields.map((field) => (
+        <div
+          class:list={[
+            "inquiry-form__field",
+            { "inquiry-form__field--full": field.type === "textarea" },
+          ]}
+        >
+          <label for={`field-${field.name}`}>
+            {field.label}
+            {field.required && <span class="inquiry-form__req" aria-hidden="true"> *</span>}
+          </label>
+          {field.type === "textarea" ? (
+            <textarea
+              id={`field-${field.name}`}
+              name={field.name}
+              rows="4"
+              required={field.required}
+              placeholder={field.placeholder}
+            />
+          ) : field.type === "select" ? (
+            <select id={`field-${field.name}`} name={field.name} required={field.required}>
+              <option value="">Choose one…</option>
+              {field.options?.map((opt) => (
+                <option value={opt}>{opt}</option>
+              ))}
+            </select>
+          ) : (
+            <input
+              id={`field-${field.name}`}
+              name={field.name}
+              type={field.type ?? "text"}
+              required={field.required}
+              placeholder={field.placeholder}
+            />
+          )}
+        </div>
+      ))
+    }
+  </div>
+
+  <button class="inquiry-form__submit" type="submit">{submitLabel}</button>
+</form>
+
+<style>
+  .inquiry-form {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .inquiry-form__title {
+    margin-bottom: 0.75rem;
+  }
+
+  .inquiry-form__fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 1.1rem;
+    margin-block: 1.25rem;
+  }
+
+  .inquiry-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .inquiry-form__field--full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .inquiry-form__req {
+    color: var(--berry);
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--choc);
+    background: var(--cream);
+    border: 2px solid var(--pink-soft);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.9rem;
+    transition: border-color 0.15s ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--pink);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .inquiry-form__submit {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--white);
+    background: var(--berry);
+    border: none;
+    border-radius: 999px;
+    padding: 0.85rem 2.2rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-pop);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .inquiry-form__submit:hover {
+    transform: translateY(-2px);
+    background: var(--berry-deep);
+  }
+</style>

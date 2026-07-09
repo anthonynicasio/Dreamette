@@ -1,0 +1,224 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Button from "../components/Button.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { business } from "../data/site";
+import { photos } from "../data/photos";
+---
+
+<BaseLayout
+  title="About Us | Dreamette Dinsmore, Black-Owned Ice Cream in Jacksonville"
+  description="The story of Dreamette Dinsmore: a proud Black-owned Dreamette ice cream shop serving the Dinsmore and Northside Jacksonville community with nostalgic soft serve and neighborhood love."
+>
+  <PageHero
+    eyebrow="Our Story"
+    title="Made in Jacksonville, Made With Love"
+    lead="Dreamette Dinsmore is more than an ice cream shop. It's a Northside gathering place where nostalgia, community, and really good soft serve come together."
+    tone="mint"
+  />
+
+  <!-- The story -->
+  <section class="section">
+    <div class="container story">
+      <div class="story__text">
+        <h2>A Jacksonville Tradition, A Northside Home</h2>
+        <p>
+          If you grew up in Jacksonville, you know the name Dreamette. For
+          generations, those swirled cones and cherry dip tops have been part
+          of summer nights, little league wins, and Sunday drives all over
+          this city.
+        </p>
+        <p>
+          Dreamette Dinsmore brings that beloved tradition home to the
+          Northside. Tucked right on Dunn Ave in the heart of Dinsmore, we're
+          a proud <strong>Black-owned</strong> Dreamette location, built by
+          and for this community.
+        </p>
+        <p>
+          Every cone we hand through the window carries a little bit of
+          Jacksonville history and a whole lot of neighborhood pride. And when
+          News4JAX viewers named us
+          <a href={business.awardStory.url} target="_blank" rel="noopener noreferrer">
+            <strong>Jax Best Ice Cream 2025</strong>
+          </a>, it wasn't just an award for us. It was a win for the whole
+          Northside.
+        </p>
+      </div>
+      <div class="story__media">
+        <Image
+          class="story__img"
+          src={photos.storefrontRedVelvet}
+          alt="A smiling customer holding a Red Velvet Lush treat in front of the Dreamette Dinsmore storefront at Suite 325"
+          width={640}
+          densities={[1, 2]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="values bg-pink scoop">
+        <div class="text-center">
+          <span class="eyebrow">What We're About</span>
+          <h2>The Scoop on Our Values</h2>
+        </div>
+        <div class="grid grid--3 values__grid">
+          <div class="value-card">
+            <span class="value-card__icon" aria-hidden="true"><Icon name="lucide:house" /></span>
+            <h3>Community First</h3>
+            <p>
+              Dinsmore isn't just where we are, it's who we are. We show up
+              for school fundraisers, church picnics, and every celebration in
+              between.
+            </p>
+          </div>
+          <div class="value-card">
+            <span class="value-card__icon" aria-hidden="true"><Icon name="lucide:ice-cream-cone" /></span>
+            <h3>Nostalgia You Can Taste</h3>
+            <p>
+              Old-school soft serve, hand-spun shakes, and dip tops done
+              right. Some things don't need reinventing, just love.
+            </p>
+          </div>
+          <div class="value-card">
+            <span class="value-card__icon" aria-hidden="true"><Icon name="lucide:heart-handshake" /></span>
+            <h3>Service With a Smile</h3>
+            <p>
+              Whether it's your first visit or your five-hundredth, you're
+              family here. Expect warm welcomes and extra sprinkles.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Black-owned pride -->
+  <section class="section">
+    <div class="container story story--flip">
+      <div class="story__media">
+        <Image
+          class="story__img"
+          src={photos.communityFamily}
+          alt="A family of six posing with their ice cream cups outside Dreamette Dinsmore on a sunny day"
+          width={640}
+          densities={[1, 2]}
+        />
+      </div>
+      <div class="story__text">
+        <span class="eyebrow eyebrow--butter">Black-Owned &amp; Proud</span>
+        <h2>Ownership That Looks Like Our Neighborhood</h2>
+        <p>
+          Being a Black-owned business in Jacksonville means something to us.
+          It means representation at the counter and in the community. It
+          means young folks in Dinsmore seeing what's possible. It means every
+          scoop supports a local family and a local dream.
+        </p>
+        <p>
+          We're honored to carry the Dreamette name and even more honored to
+          serve the neighborhood that raised us. Thank you, Northside, for
+          making this dream real.
+        </p>
+        <Button href="/visit/" variant="primary" size="md">Come Visit Us</Button>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="Be Part of the Story"
+    text="Follow along, stop by, or join the team. There's a place for you at Dreamette Dinsmore."
+    ctas={[
+      { label: "Follow on Instagram", href: business.instagram.url, variant: "sunny", external: true },
+      { label: "Join Our Team", href: "/careers/", variant: "outline" },
+    ]}
+  />
+</BaseLayout>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .story--flip {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .story__text p {
+    color: var(--choc-soft);
+  }
+
+  .story__text :global(.btn) {
+    margin-top: 0.5rem;
+  }
+
+  .story__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @media (max-width: 820px) {
+    .story,
+    .story--flip {
+      grid-template-columns: 1fr;
+    }
+
+    .story--flip .story__media {
+      order: 2;
+    }
+
+    .story__media {
+      max-width: 380px;
+      margin-inline: auto;
+    }
+  }
+
+  .values {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .values__grid {
+    margin-top: 1.75rem;
+  }
+
+  .value-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+  }
+
+  .value-card__icon {
+    display: inline-grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    background: var(--pink-soft);
+    border-radius: 50%;
+    color: var(--berry);
+    margin-bottom: 0.75rem;
+  }
+
+  .value-card__icon svg {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .value-card p {
+    color: var(--choc-soft);
+    margin: 0;
+    font-size: 0.98rem;
+  }
+</style>

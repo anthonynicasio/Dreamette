@@ -1,0 +1,90 @@
+---
+/**
+ * Clearly-marked image placeholder.
+ * Swap each instance for a real photo from Instagram (@dreamette.dinsmore)
+ * or the Google Business Profile / Google review photos.
+ */
+import { Icon } from "astro-icon/components";
+
+interface Props {
+  label: string;
+  source?: "instagram" | "google" | "either";
+  icon?: string;
+  ratio?: string; // CSS aspect-ratio, e.g. "4 / 3"
+  tone?: "pink" | "mint" | "butter" | "sky";
+}
+
+const {
+  label,
+  source = "either",
+  icon = "lucide:ice-cream-cone",
+  ratio = "4 / 3",
+  tone = "pink",
+} = Astro.props;
+
+const sourceLabel = {
+  instagram: "Insert photo from Instagram @dreamette.dinsmore",
+  google: "Insert photo from Google Business Profile / reviews",
+  either: "Insert photo from Instagram or Google reviews",
+}[source];
+---
+
+<figure class:list={["ph", `ph--${tone}`]} style={`aspect-ratio: ${ratio};`} role="img" aria-label={`Image placeholder: ${label}`}>
+  <Icon class="ph__icon" name={icon} aria-hidden="true" />
+  <figcaption class="ph__caption">
+    <strong class="ph__label">{label}</strong>
+    <span class="ph__source">{sourceLabel}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .ph {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius);
+    border: 3px dashed rgba(70, 41, 42, 0.25);
+    padding: 1rem;
+    text-align: center;
+    width: 100%;
+  }
+
+  .ph--pink {
+    background: var(--pink-soft);
+  }
+  .ph--mint {
+    background: var(--mint-soft);
+  }
+  .ph--butter {
+    background: var(--butter-soft);
+  }
+  .ph--sky {
+    background: var(--sky-soft);
+  }
+
+  .ph__icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    color: rgba(70, 41, 42, 0.55);
+  }
+
+  .ph__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .ph__label {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--choc);
+  }
+
+  .ph__source {
+    font-size: 0.8rem;
+    color: var(--choc-soft);
+  }
+</style>

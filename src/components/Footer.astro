@@ -1,0 +1,237 @@
+---
+import { Icon } from "astro-icon/components";
+import { business, hours, navLinks } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer__wave waffle-pattern" aria-hidden="true"></div>
+  <div class="footer__body">
+    <div class="container footer__grid">
+      <div class="footer__col footer__col--brand">
+        <p class="footer__brand">
+          <Icon name="lucide:ice-cream-cone" aria-hidden="true" /> Dreamette Dinsmore
+        </p>
+        <p class="footer__blurb">
+          A proud Black-owned Dreamette scooping nostalgic soft serve for the
+          Dinsmore &amp; Northside Jacksonville community.
+        </p>
+        <p class="footer__award">
+          <Icon name="lucide:trophy" aria-hidden="true" />
+          <a href={business.awardStory.url} target="_blank" rel="noopener noreferrer">
+            Jax Best Ice Cream 2025 · News4JAX
+          </a>
+        </p>
+      </div>
+
+      <nav class="footer__col" aria-label="Footer navigation">
+        <p class="footer__heading">Explore</p>
+        <ul class="footer__links">
+          {
+            navLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <p class="footer__heading">Find Us</p>
+        <address class="footer__address">
+          {business.address.street}<br />
+          {business.address.city}, {business.address.state} {business.address.zip}
+        </address>
+        <a class="footer__map-link" href={business.mapsUrl} target="_blank" rel="noopener noreferrer">
+          Get Directions →
+        </a>
+        <p class="footer__heading footer__heading--gap">Follow</p>
+        <a
+          class="footer__insta"
+          href={business.instagram.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="lucide:instagram" aria-hidden="true" /> {business.instagram.handle}
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <p class="footer__heading">Hours</p>
+        <ul class="footer__hours">
+          {
+            hours.map((h) => (
+              <li>
+                <span>{h.days}</span>
+                <span>{h.time}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="footer__hours-note">Check Instagram for the latest hours.</p>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© {year} Dreamette Dinsmore · Jacksonville, FL · Black-owned &amp; community proud</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer__wave {
+    height: 22px;
+  }
+
+  .footer__body {
+    background: var(--choc);
+    color: var(--cream);
+    padding-block: 3rem 1.5rem;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+    gap: 2.5rem;
+  }
+
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--pink-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer__brand svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    color: var(--pink);
+  }
+
+  .footer__blurb {
+    color: #e9d5cb;
+    font-size: 0.98rem;
+  }
+
+  .footer__award {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--butter);
+    font-size: 0.95rem;
+  }
+
+  .footer__award svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .footer__award a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .footer__award a:hover {
+    text-decoration: underline;
+  }
+
+  .footer__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--mint);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer__heading--gap {
+    margin-top: 1.25rem;
+  }
+
+  .footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 1.5rem;
+  }
+
+  .footer__links a {
+    display: inline-block;
+    color: #e9d5cb;
+    text-decoration: none;
+    padding-block: 0.2rem;
+    font-size: 0.95rem;
+  }
+
+  .footer__links a:hover {
+    color: var(--pink);
+  }
+
+  .footer__address {
+    font-style: normal;
+    color: #e9d5cb;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer__map-link,
+  .footer__insta {
+    color: var(--pink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .footer__insta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .footer__insta svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .footer__map-link:hover,
+  .footer__insta:hover {
+    text-decoration: underline;
+  }
+
+  .footer__hours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: #e9d5cb;
+    font-size: 0.95rem;
+  }
+
+  .footer__hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.2rem;
+  }
+
+  .footer__hours-note {
+    font-size: 0.8rem;
+    color: #b79a8e;
+    margin-top: 0.6rem;
+  }
+
+  .footer__bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 249, 242, 0.15);
+    text-align: center;
+    font-size: 0.9rem;
+    color: #b79a8e;
+  }
+</style>
