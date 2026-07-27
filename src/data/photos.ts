@@ -34,11 +34,6 @@ import promoBackToSchool from "../assets/photos/promo-back-to-school.jpg";
 import promoNationalIceCreamDay from "../assets/photos/promo-national-ice-cream-day.jpg";
 import awardJaxBest from "../assets/photos/award-jaxbest.webp";
 import promoBirthday from "../assets/photos/promo-birthday.webp";
-import categoryWaffleCone from "../assets/photos/category-waffle-cone.webp";
-import categorySundae from "../assets/photos/category-sundae.webp";
-import categoryShake from "../assets/photos/category-shake.webp";
-import categoryBananaSplit from "../assets/photos/category-banana-split.webp";
-import categoryWaffleBowl from "../assets/photos/category-waffle-bowl.webp";
 
 export const photos = {
   heroBananaSplit,
@@ -73,9 +68,4 @@ export const photos = {
   promoNationalIceCreamDay,
   awardJaxBest,
   promoBirthday,
-  categoryWaffleCone,
-  categorySundae,
-  categoryShake,
-  categoryBananaSplit,
-  categoryWaffleBowl,
 };

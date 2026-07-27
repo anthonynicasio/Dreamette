@@ -13,14 +13,16 @@ const sections: { id: string; title: string; blurb: string; items: GalleryItem[]
     title: "Treats & Sundaes",
     blurb: "The stars of the show: swirls, sundaes, and everything drizzled.",
     items: [
-      { label: "Classic Banana Split", image: photos.categoryBananaSplit },
-      { label: "Strawberry Sundae", image: photos.categorySundae },
-      { label: "Hand-Spun Shake", image: photos.categoryShake },
-      { label: "Banana Waffle Bowl", image: photos.categoryWaffleBowl },
+      { label: "Classic Banana Split", image: photos.treatBananaSplitCup },
       { label: "Mango Vibe", image: photos.treatMangoVibe },
+      { label: "Root Beer Float", image: photos.treatRootBeerFloat },
       { label: "Strawberry Cheesecake Cup", image: photos.treatStrawberryCheesecake },
+      { label: "Pumpkin Cinnamon Cheesecake", image: photos.treatPumpkinCheesecake, fit: "contain" },
       { label: "Banana Pudding Waffle Bowl", image: photos.treatBananaPuddingBowl },
       { label: "Banana Pudding for Two", image: photos.treatBananaPuddingPair },
+      { label: "Whipped Peaches & Cream", image: photos.treatPeachesCream, fit: "contain" },
+      { label: "Strawberry Eggnog Shake", image: photos.treatStrawberryEggnog, fit: "contain" },
+      { label: "Tasty-Toffee Cinnamon Shake", image: photos.treatToffeeCinnamonShake },
     ],
   },
   {
@@ -28,7 +30,9 @@ const sections: { id: string; title: string; blurb: string; items: GalleryItem[]
     title: "Cones & Dip Tops",
     blurb: "Chocolate-dipped, sprinkle-rolled, and stacked sky-high.",
     items: [
-      { label: "Classic Waffle Cone", image: photos.categoryWaffleCone },
+      { label: "Neapolitan Dip Cone", image: photos.treatNeapolitanDip },
+      { label: "The Chocolate Tower", image: photos.communityChocolateCone },
+      { label: "Sprinkle Cone Smiles", image: photos.communityJadaCone },
       { label: "Sprinkle Cookie Pop", image: photos.treatCookiePop },
     ],
   },
@@ -39,6 +43,7 @@ const sections: { id: string; title: string; blurb: string; items: GalleryItem[]
     items: [
       { label: "Dad & daughter treat day", image: photos.communityDadDaughter },
       { label: "Cotton candy freeze with sprinkles", image: photos.communityCottonCandy },
+      { label: "Cinna-Berry Cheesecake Bliss", image: photos.communityCinnaBerry },
       { label: "Golden-hour crew", image: photos.communityKidsSunset },
       { label: "Gate River Run reward", image: photos.communityRiverRun },
     ],
@@ -66,6 +71,7 @@ const sections: { id: string; title: string; blurb: string; items: GalleryItem[]
     blurb: "Events, announcements, and Northside love.",
     items: [
       { label: "Family Sunday at the shop", image: photos.communityFamily },
+      { label: "Gift cards for someone special", image: photos.promoGiftCards },
       { label: "Birthday celebrations", image: photos.promoBirthday },
     ],
   },

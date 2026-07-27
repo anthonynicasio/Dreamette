@@ -9,14 +9,6 @@ import CtaSection from "../components/CtaSection.astro";
 import MapPlaceholder from "../components/MapPlaceholder.astro";
 import { business, hours, hoursNote, featuredReviews } from "../data/site";
 import { photos } from "../data/photos";
-
-const treatCategories = [
-  { name: "Waffle Cone", image: photos.categoryWaffleCone, alt: "Vanilla soft serve in a waffle cone" },
-  { name: "Sundae", image: photos.categorySundae, alt: "Strawberry sundae in a pink cup" },
-  { name: "Shake", image: photos.categoryShake, alt: "Vanilla shake with whipped cream and a green straw" },
-  { name: "Banana Split", image: photos.categoryBananaSplit, alt: "Layered banana split in a clear cup" },
-  { name: "Waffle Bowl", image: photos.categoryWaffleBowl, alt: "Banana soft serve sundae in a waffle bowl" },
-];
 ---
 
 <BaseLayout
@@ -90,32 +82,6 @@ const treatCategories = [
     </div>
   </section>
 
-  <!-- ============ TREAT CATEGORIES ============ -->
-  <section class="section--tight category-section">
-    <div class="container">
-      <div class="text-center">
-        <span class="eyebrow eyebrow--mint">Pick Your Favorite</span>
-        <h2>Made for Every Kind of Craving</h2>
-      </div>
-      <div class="category-grid">
-        {
-          treatCategories.map((category) => (
-            <figure class="category-card">
-              <Image
-                class="category-card__img"
-                src={category.image}
-                alt={category.alt}
-                width={420}
-                densities={[1, 2]}
-              />
-              <figcaption>{category.name}</figcaption>
-            </figure>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
   <!-- ============ FEATURED TREATS ============ -->
   <section class="section">
     <div class="container">
@@ -143,18 +109,19 @@ const treatCategories = [
           imageAlt="Mango Vibe sundae with whipped soft serve, mango drizzle, and a cherry"
         />
         <TreatCard
-          name="Classic Shake"
-          description="Hand-spun, creamy, and finished with a cloud of whipped cream."
+          name="Root Beer Float"
+          description="The summer floatation device you didn't know you needed."
           tag="Best Seller"
-          image={photos.categoryShake}
-          imageAlt="Vanilla shake topped with whipped cream"
+          image={photos.treatRootBeerFloat}
+          imageAlt="Root beer float in a Dreamette Dinsmore cup topped with whipped cream and chocolate drizzle"
         />
         <TreatCard
-          name="Classic Waffle Cone"
-          description="A tall vanilla swirl in a crisp, golden waffle cone."
-          tag="Classic"
-          image={photos.categoryWaffleCone}
-          imageAlt="Vanilla soft serve in a golden waffle cone"
+          name="Neapolitan Dip Cone"
+          description="Chocolate-dipped swirl with a strawberry-vanilla twist."
+          tag="Dip Top"
+          image={photos.treatNeapolitanDip}
+          imageAlt="Chocolate-dipped neapolitan soft serve cone with a chocolate bar piece"
+          position="center 80%"
         />
       </div>
       <div class="text-center featured-cta">
@@ -204,18 +171,19 @@ const treatCategories = [
       </div>
       <div class="grid grid--3">
         <TreatCard
-          name="Hand-Spun Shake"
-          description="Thick, creamy, and ready for your favorite flavor."
+          name="Tasty-Toffee Cinnamon Shake"
+          description="We're shaking in July with our newest hand-spun creation."
           tag="New"
-          image={photos.categoryShake}
-          imageAlt="Vanilla shake topped with whipped cream"
+          image={photos.treatToffeeCinnamonShake}
+          imageAlt="Tasty-Toffee Cinnamon Shake topped with whipped cream, with a red and blue straw"
         />
         <TreatCard
-          name="Strawberry Sundae"
-          description="Vanilla soft serve, strawberries, sweet sauce, and a cherry."
+          name="Whipped Peaches & Cream"
+          description="Summer peaches whipped into a creamy dream."
           tag="Seasonal"
-          image={photos.categorySundae}
-          imageAlt="Strawberry sundae in a bright pink cup"
+          image={photos.treatPeachesCream}
+          imageAlt="Whipped Peaches and Cream shake in a Dreamette Dinsmore cup with whipped cream"
+          fit="contain"
         />
         <TreatCard
           name="Cookie Pops"
@@ -420,54 +388,6 @@ const treatCategories = [
 
   .award-strip__note a:hover {
     text-decoration: underline;
-  }
-
-  /* ---------- Treat categories ---------- */
-  .category-section {
-    padding-top: 2.5rem;
-  }
-
-  .category-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(0.7rem, 1.6vw, 1.1rem);
-    margin-top: 1.75rem;
-  }
-
-  .category-card {
-    margin: 0;
-    overflow: hidden;
-    background: var(--white);
-    border: 1px solid rgba(70, 41, 42, 0.07);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-soft);
-  }
-
-  .category-card__img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-  }
-
-  .category-card figcaption {
-    padding: 0.75rem 0.5rem 0.85rem;
-    font-family: var(--font-display);
-    font-weight: 700;
-    text-align: center;
-    color: var(--choc);
-  }
-
-  @media (max-width: 820px) {
-    .category-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .category-card:last-child {
-      grid-column: 1 / -1;
-      width: calc(50% - 0.35rem);
-      justify-self: center;
-    }
   }
 
   /* ---------- Featured ---------- */
