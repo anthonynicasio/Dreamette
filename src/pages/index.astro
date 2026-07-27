@@ -16,7 +16,7 @@ import { photos } from "../data/photos";
   description="Dreamette Dinsmore is a Black-owned ice cream shop on Dunn Ave in Northside Jacksonville, FL, and winner of Jax Best Ice Cream 2025 by News4JAX. Soft serve, sundaes, shakes & more."
 >
   <!-- ============ HERO ============ -->
-  <section class="hero sprinkle-bg">
+  <section class="hero">
     <div class="container hero__inner">
       <div class="hero__copy">
         <span class="eyebrow">Black-Owned · Dinsmore · Northside Jacksonville</span>
@@ -39,15 +39,32 @@ import { photos } from "../data/photos";
           <Button href="/careers/" variant="sunny" size="md">Apply for Careers</Button>
         </div>
       </div>
-      <div class="hero__media">
+      <div class="hero__media" aria-label="A selection of Dreamette favorites">
         <Image
-          class="hero__img"
-          src={photos.heroBananaSplit}
-          alt="Dreamette Dinsmore banana split cup piled with whipped soft serve, walnuts, and a cherry on top"
-          width={720}
+          class="hero__img hero__img--main"
+          src={photos.treatBananaSplitCup}
+          alt="Dreamette banana split cup with soft serve, fruit, chocolate, walnuts, and a cherry"
+          width={560}
           densities={[1, 2]}
           loading="eager"
         />
+        <div class="hero__stack">
+          <Image
+            class="hero__img hero__img--small"
+            src={photos.treatMangoVibe}
+            alt="Mango Vibe sundae with vanilla soft serve, mango drizzle, and a cherry"
+            width={360}
+            densities={[1, 2]}
+            loading="eager"
+          />
+          <Image
+            class="hero__img hero__img--small"
+            src={photos.treatCookiePop}
+            alt="Chocolate-dipped cookie pop covered in colorful sprinkles"
+            width={360}
+            densities={[1, 2]}
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -275,8 +292,11 @@ import { photos } from "../data/photos";
 <style>
   /* ---------- Hero ---------- */
   .hero {
-    background-color: var(--pink-soft);
+    background:
+      radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.9), transparent 18rem),
+      linear-gradient(135deg, #fffdf9 0%, var(--pink-soft) 56%, #fff3e7 100%);
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    border-bottom: 1px solid rgba(70, 41, 42, 0.06);
     padding-block: clamp(3rem, 8vw, 6rem);
   }
 
@@ -304,12 +324,36 @@ import { photos } from "../data/photos";
     margin-top: 0.9rem;
   }
 
+  .hero__media {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(110px, 0.8fr);
+    gap: clamp(0.65rem, 1.6vw, 1rem);
+    align-items: stretch;
+    transform: rotate(1deg);
+  }
+
+  .hero__stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: clamp(0.65rem, 1.6vw, 1rem);
+  }
+
   .hero__img {
     width: 100%;
-    height: auto;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-pop);
-    transform: rotate(1.5deg);
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border: 5px solid rgba(255, 255, 255, 0.92);
+    border-radius: var(--radius);
+    box-shadow: 0 16px 42px rgba(70, 41, 42, 0.16);
+  }
+
+  .hero__img--main {
+    aspect-ratio: 4 / 5;
+  }
+
+  .hero__img--small {
+    aspect-ratio: 1 / 1;
   }
 
   @media (max-width: 820px) {
@@ -320,6 +364,7 @@ import { photos } from "../data/photos";
     .hero__media {
       max-width: 380px;
       margin-inline: auto;
+      transform: none;
     }
   }
 

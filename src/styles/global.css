@@ -55,7 +55,10 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--choc);
-  background-color: var(--cream);
+  background:
+    radial-gradient(circle at 8% 18%, rgba(242, 107, 160, 0.07), transparent 24rem),
+    radial-gradient(circle at 92% 44%, rgba(89, 201, 165, 0.07), transparent 26rem),
+    linear-gradient(180deg, #fffdf9 0%, var(--cream) 52%, #fffdf9 100%);
 }
 
 img,
